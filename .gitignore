@@ -3,3 +3,6 @@ __pycache__/
 results/emb/
 project.zip
 .~lock*
+data/
+colab_pack.zip
+*.zip
