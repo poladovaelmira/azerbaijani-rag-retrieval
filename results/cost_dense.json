@@ -1,0 +1,41 @@
+{
+  "D1": {
+    "model": "intfloat/multilingual-e5-large",
+    "params_million": 559.9,
+    "embedding_dim": 1024,
+    "corpus_embeddings_mb": 112.9,
+    "corpus_encode_min_est": 4.1,
+    "gpu_peak_mem_gb": 1.88,
+    "gpu_latency_ms_median": 19.5,
+    "gpu_latency_ms_p95": 23.3,
+    "cpu_latency_ms_median": 461.7,
+    "cpu_latency_ms_p95": 1294.8,
+    "cpu_threads": 1
+  },
+  "D2": {
+    "model": "BAAI/bge-m3",
+    "params_million": 567.8,
+    "embedding_dim": 1024,
+    "corpus_embeddings_mb": 112.9,
+    "corpus_encode_min_est": 4.0,
+    "gpu_peak_mem_gb": 1.9,
+    "gpu_latency_ms_median": 19.4,
+    "gpu_latency_ms_p95": 30.1,
+    "cpu_latency_ms_median": 432.7,
+    "cpu_latency_ms_p95": 524.6,
+    "cpu_threads": 1
+  },
+  "D3": {
+    "model": "LocalDoc/LocRet-small",
+    "params_million": 117.7,
+    "embedding_dim": 384,
+    "corpus_embeddings_mb": 42.3,
+    "corpus_encode_min_est": 0.9,
+    "gpu_peak_mem_gb": 0.54,
+    "gpu_latency_ms_median": 10.9,
+    "gpu_latency_ms_p95": 13.6,
+    "cpu_latency_ms_median": 35.9,
+    "cpu_latency_ms_p95": 42.0,
+    "cpu_threads": 1
+  }
+}
