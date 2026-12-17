@@ -27,6 +27,7 @@ SYSTEMS = [
     ("no diacritics",    "L0  BM25",               "L0_nodiac"),
     ("no diacritics",    "L1_7 BM25 + prefix-7",   "L1_7_nodiac"),
     ("no diacritics",    "L2  BM25 + suffix rules", "L2_nodiac"),
+    ("no diacritics",    "L3_4 BM25 char 4-grams", "L3_4_nodiac"),
     ("no diacritics",    "D1  mE5-large",          "D1_nodiac"),
     ("no diacritics",    "D2  BGE-M3",             "D2_nodiac"),
     ("no diacritics",    "D3  LocRet-small",       "D3_nodiac"),
