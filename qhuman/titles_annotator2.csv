@@ -1,61 +1,61 @@
-﻿id,article_title,question,skip_reason
-A2-001,Hacıqabul rayonu,,
-A2-002,Plov,,
-A2-003,Azərbaycan təsviri sənəti,,
-A2-004,Arximed,,
-A2-005,Rozetta daşı,,
-A2-006,Hərəkət (fəlsəfə),,
-A2-007,Duyğu və qavramanın pozuntuları,,
-A2-008,MiQ-29,,
-A2-009,Arxeologiya,,
-A2-010,Şəhriyar Məmmədyarov,,
-A2-011,Fəzlullah Nəimi,,
-A2-012,Kompüter faylı,,
-A2-013,Ekskursiya,,
-A2-014,Gülüstani-İrəm,,
-A2-015,Səyyad Əlizadə,,
-A2-016,Azərbaycanın neft strategiyası,,
-A2-017,Hindistan tarixi,,
-A2-018,III Mehmed,,
-A2-019,Etika,,
-A2-020,Danabaş kəndinin əhvalatları (povest),,
-A2-021,Azərişıq,,
-A2-022,Amöb,,
-A2-023,Animalia,,
-A2-024,Baba Vəziroğlu,,
-A2-025,Mərziyyə Davudova,,
-A2-026,Ordubad rayonu,,
-A2-027,Yer qabığı,,
-A2-028,Paraqvay,,
-A2-029,Dram (janr),,
-A2-030,Bakı Beynəlxalq Dəniz Ticarət Limanı,,
-A2-031,Space TV,,
-A2-032,Fətəli xan Əfşar,,
-A2-033,Pivə,,
-A2-034,İon,,
-A2-035,PlayerUnknown's Battlegrounds,,
-A2-036,Komendant idarə sistemi,,
-A2-037,Afina,,
-A2-038,Hinduizm,,
-A2-039,Övrə xəstəliyi,,
-A2-040,Qafiyə,,
-A2-041,Sahibkarlıq,,
-A2-042,Plevrit,,
-A2-043,Nəbi Xəzri,,
-A2-044,Fel,,
-A2-045,Texnologiya,,
-A2-046,Ay tutulması,,
-A2-047,"""İstiqlal"" ordeni",,
-A2-048,Ərkivan,,
-A2-049,Zərbi muğamlar,,
-A2-050,Cəmil Həsənli,,
-A2-051,Karpat,,
-A2-052,Bəyimxanım Vəliyeva,,
-A2-053,Qızılbaş,,
-A2-054,Rəssam,,
-A2-055,McDonald's,,
-A2-056,Fərəc Quliyev,,
-A2-057,Sabit Rəhman,,
-A2-058,Maykl Cekson,,
-A2-059,Saib Təbrizi,,
-A2-060,Yuqoslaviya,,
+﻿id,article_title,question,skip_reason,answer,evidence
+A2-001,Hacıqabul rayonu,Hacıqabul rayonu nə vaxt yaradılıb?,,1990-cı ildə,1990-cı ildə Azərbaycan Respublikası Ali Sovetinin qərarı ilə yaradılan yeni ərazi inzibati vahidlərdən biridir.
+A2-002,Plov,Azərbaycanda plovun neçə növü var?,,200 növü,Azərbaycanda plovun 200 növü var və plov Azərbaycan və Özbək mətbəxinin şahı sayılır.
+A2-003,Azərbaycan təsviri sənəti,Azərbaycan təsviri sənəti nədir?,,Azərbaycan xalqının nümayəndələri tərəfindən yaradılmış təsviri sənət nümunələri,Azərbaycan təsviri sənəti — Azərbaycan xalqının nümayəndələri tərəfindən yaradılmış təsviri sənət nümunələri.
+A2-004,Arximed,Arximed tarixi Azərbaycandilli mənbələrdə hansı adla tanınır?,,Ərşimid,"Arximed (yun. Ἀρχιμήδης ὁ Συρακόσιος təq. e.ə. 287[…] – e.ə. 212[…], ), tarixi Azərbaycandilli mənbələrdə Ərşimid (az.-ər. ارشميد‎) — Antik dövrün məşhur yunan alimi, riyaziyyatçısı və fiziki."
+A2-005,Rozetta daşı,Rozetta daşı 1802-ci ildən harada saxlanılır?,,Britaniya muzeyində,1802-ci ildən Rəşid daşı Britaniya muzeyində saxlanılmaqdadır.
+A2-006,Hərəkət (fəlsəfə),Hərəkət fəlsəfədə nə kimi qəbul olunur?,,Fəlsəfədə mühüm problemlərdən biri kimi,Hərəkət - fəlsəfədə mühüm problemlərdən biri.
+A2-007,Duyğu və qavramanın pozuntuları,Duyğu prosesinin pozulması nəticəsində nə baş verir?,,Senestopatiyalar,Duyğu prosesinin pozulması nəticəsində senestopatiyalar baş verir.
+A2-008,MiQ-29,MiQ-29 ilk dəfə nə vaxt Sovet Hərbi Hava Qüvvələrinin silahlanmasına daxil edilib?,,1982-ci ildə,MiQ-29 ilk dəfə 1982-ci ildə Sovet Hərbi Hava Qüvvələrində silahlanmaya daxil edilmişdir.
+A2-009,Arxeologiya,Arxeologiya nəyi öyrənir?,,Qədim maddi mədəniyyət nümunələrini,"Arxeologiya qədim maddi mədəniyyət nümunələrini öyrənən elm olub, tarix fənninə kömək edir."
+A2-010,Şəhriyar Məmmədyarov,Şəhriyar Məmmədyarov nə vaxt 2800 Elo reytinq balını keçib?,,2017-ci ilin may ayında,2017-ci ilin may ayında dünya şahmat tarixində 2800 Elo reytinq balını keçmiş 13-cü şahmatçı olub.
+A2-011,Fəzlullah Nəimi,Fəzlullah Nəimi hansı təriqətin əsasını qoyub?,,Hürufilik təriqətinin,"Fəzlullah ibn Əbi Məhəmməd Nəimi Təbrizi (1340, Qorqan – 1394, Naxçıvan) — Hürufilik təriqətinin əsasını qoymuş sufi alim, şair, filosof."
+A2-012,Kompüter faylı,Kompüter faylının adı ən çoxu neçə simvoldan ibarət ola bilər?,,255 simvoldan,"Faylın adı ən çoxu 255 simvoldan ibarət ola bilər, ancaq çalışmaq lazımdır ki, o, yetərincə qısa olsun."
+A2-013,Ekskursiya,"""Ekskursiya"" sözü latın dilində nə deməkdir?",,"Gəzinti, səfər","Ekskursiya (lat. excursio — gəzinti, səfər) — maraq doğuran bölgələrin maarifləndirici, elmi, idman və ya istirahət məqsədilə tək və ya kollektiv şəkildə baxışın təşkili."
+A2-014,Gülüstani-İrəm,"""Gülüstani-İrəm"" əsərinin müəllifi kimdir?",,Abbasqulu ağa Bakıxanov,Gülüstani-İrəm — Abbasqulu ağa Bakıxanovun Şirvan və Dağıstanda yaşayan tayfa və xalqların tarixinə həsr etdiyi əsəri.
+A2-015,Səyyad Əlizadə,Səyyad Əlizadə harada anadan olub?,,Füzuli rayonunun Babı kəndində,"Səyyad Əşrəf oğlu Əlizadə (6 avqust 1958, Babı, Füzuli rayonu – 30 sentyabr 2021, Yasamal rayonu) — Azərbaycan müğənnisi."
+A2-016,Azərbaycanın neft strategiyası,"""Əsrin müqaviləsi"" nə vaxt imzalanıb?",,1994-cü il sentyabrın 20-də,"1994-cü ilin sentyabrın 20-də Azəri-Çıraq-Günəşli (dərin sulu hissəsi) yataqlarının işlənməsi üzrə dünyanın 7 ölkəsinin 11 məşhur neft şirkəti ilə ""Məhsulun Pay Bölgüsü"" sazişi – ""Əsrin müqaviləsi"" imzalandı."
+A2-017,Hindistan tarixi,Mohenco-daro və Harappa şəhərləri nə vaxt meydana gəlib?,,E.ə. 3-cü minillikdə,E.ə. 3 minillikdə Mohenco-daro və Harappa şəhərləri meydana gəlmişdir.
+A2-018,III Mehmed,III Mehmed neçənci Osmanlı sultanıdır?,,13-cü,"III. Mehmed (osman. محمد ثالث — Mehmed-i sālis) (26 may 1566, Manisa – 22 dekabr 1603, Konstantinopol) — 13. Osmanlı sultanı və 92. İslam xəlifəsidir."
+A2-019,Etika,"Fəlsəfə fənninə ilk dəfə ""Etika"" adını kim verib?",,Aristotel,Fəlsəfə fənninə ilk dəfə olaraq Aristotel Etika adı verilmişdir.
+A2-020,Danabaş kəndinin əhvalatları (povest),"""Danabaş kəndinin əhvalatları"" kimin əsəridir?",,Cəlil Məmmədquluzadənin,"""Danabaş kəndinin əhvalatları"" — Cəlil Məmmədquluzadənin povesti."
+A2-021,Azərişıq,"""Azərişıq"" ASC-nin əvvəlki adı nə olub?",,"""Bakıelektrikşəbəkə"" ASC","Azərbaycan Respublikasının Prezidenti İlham Əliyevin 10.02.2015-ci il tarixli Sərəncamına əsasən ""Bakıelektrikşəbəkə"" Açıq Səhmdar Cəmiyyətinin adı dəyişdirilərək ""Azərişıq"" Açıq Səhmdar Cəmiyyəti adlandırıldı."
+A2-022,Amöb,Amöb cinsinin tip növü hansıdır?,,Amoeba proteus,Cinsin tip növü sinif otaqlarında və laboratoriyalarda geniş şəkildə öyrənilən ümumi şirin su orqanizmi Amoeba proteusdur .
+A2-023,Animalia,Hazırda heyvanlar neçə tipə ayrılır?,,23 tipə,Hazırda heyvanlar 23 tipə ayrılır.
+A2-024,Baba Vəziroğlu,Baba Vəziroğlu nə vaxtdan Azərbaycan Yazıçılar Birliyinin üzvüdür?,,1981-ci ildən,"Baba Vəziroğlu (Baba Vəzir oğlu Məsimov; 10 yanvar 1954, Mollaisaqlı, İsmayıllı rayonu) — nasir, şair, tərcüməçi, kinodramaturq, 1981-ci ildən Azərbaycan Yazıçılar Birliyinin üzvü, Azərbaycan SSR Lenin komsomolu mükafatı (1988), Azərbaycan Respublikasının əməkdar incəsənət xadimi (2005)."
+A2-025,Mərziyyə Davudova,Mərziyyə Davudova nə vaxt SSRİ xalq artisti adını alıb?,,1949-cu ildə,"Mərziyyə Yusif qızı Davudova (Dautova) (25 noyabr (8 dekabr) 1901, Həştərxan – 6 yanvar 1962, Bakı) — Azərbaycanın teatr və kino aktrisası, SSRİ xalq artisti (1949), Azərbaycan SSR xalq artisti (1936), Azərbaycan Teatr Cəmiyyətinin sədri (1956–1961)."
+A2-026,Ordubad rayonu,Ordubad rayonunun sahəsi və əhalisi nə qədərdir?,,"Sahəsi 972 km², əhalisi 50 min nəfər","Cənubdan İran İslam Respublikası, şimaldan və şərqdən Ermənistanla həmsərhəd olmaqla, qərbdən Culfa rayonu ilə qonşu olan Ordubad rayonunun sahəsi 972 kvadrat kilometr, əhalisi 50 min nəfərdir."
+A2-027,Yer qabığı,Yer qabığının hansı tipləri fərqləndirilir?,,Materik və okean tipli Yer qabığı,"Materiklərin və okeanların altında yerləşən Yer qabığı həm quruluşuna, həm də qalınlığına görə fərqlənirlər: Ona görə də materik və okean tipli Yer qabığını fərqləndirmək qəbul olunmuşdur."
+A2-028,Paraqvay,Paraqvayın paytaxtı hansı şəhərdir?,,Asunson,Paytaxtı Asunson şəhəridir.
+A2-029,Dram (janr),Dram neçə əsas ədəbi növdən biridir?,,3 əsas ədəbi növdən biri (epik və lirik ilə yanaşı),"Epik və lirik ilə yanaşı, 3 əsas ədəbi növdən biridir."
+A2-030,Bakı Beynəlxalq Dəniz Ticarət Limanı,Bakı Dəniz Limanı müasir formada nə vaxt təsis edilib?,,1902-ci ildə,Bakı Dəniz Limanı (ing. Port of Baku) və ya rəsmi adı ilə Bakı Beynəlxalq Dəniz Limanı — müasir forması 1902-ci ildə təsis edilmiş və o vaxtdan Xəzər dənizi limanlarının ən böyüyü və ən əhəmiyyətlisi hesab olunur.
+A2-031,Space TV,Space TV nə vaxt fəaliyyətə başlayıb?,,12 oktyabr 1997-ci ildə,"Space TV — 12 oktyabr 1997-ci ildə fəaliyyətə başlayan, Azərbaycanın özəl telekanallarından biridir."
+A2-032,Fətəli xan Əfşar,Fətəli xan Əfşar hansı xanlığın hakimi olub?,,Urmiya xanlığının,"Fətəli xan Əfşar (1700, Urmiya – 1763) — Urmiya xanlığının hakimi."
+A2-033,Pivə,Pivənin qıcqırma prosesinin idarə olunması üçün nədən istifadə edilir?,,Mayadan (Saccharomyces cerevisiae),Qıcqırma prosesinin idarə olunması üçün mayadan (elmi adı Saccharomyces cerevisiae) istifadə edilir.
+A2-034,İon,İon anlayışını kim və nə vaxt daxil edib?,,"Maykl Faradey, 1834-cü ildə","İon analyışı 1834-cü ildə Maykl Faradey elektrik cərəyanını turşu, duz və başqa məhlullarda araşdıran zaman daxil etmişdir."
+A2-035,PlayerUnknown's Battlegrounds,PUBG oyununda neçə oyunçu adaya atlayır?,,100 oyunçu,"2000-ci ilin yapon filmi ""Battle Royale""-dan ilhamlanaraq yaradılmış oyunda, 100 oyunçu paraşütlə bir adaya atlayaraq müxtəlif silah və vasitələrdən istifadə edərək digər oyunçuları öldürüb həyatda qalan son oyunçu olmağa çalışır."
+A2-036,Komendant idarə sistemi,Komendant idarə sistemi nə vaxt və harada mövcud olub?,,XVIII əsrin I yarısında Rusiya tərəfindən işğal olunan Azərbaycanda,Komendant idarə sistemi — XVIII əsrin I yarısında Rusiya tərəfindən işğal olunan Azərbaycanda mövcud olmuş idarə sistemi.
+A2-037,Afina,Afina hansı illərdə Yay Olimpiya Oyunlarına ev sahibliyi edib?,,1896 və 2004-cü illərdə,1896 və 2004 Yay Olimpiya Oyunları'na ev sahibliyi etmişdir.
+A2-038,Hinduizm,Hinduizm mənsubları öz dinlərini necə adlandırırlar?,,"""Sanatana Dharma"" (əzəli – əbədi – din)","Əslində onlar öz dinlərini ""Sanatana Dharma"" (əzəli – əbədi – din) deyə adlandırırlar."
+A2-039,Övrə xəstəliyi,Övrə xəstəliyi xalq arasında necə adlanır?,,Qurdeşənəyi,Övrə və ya xalq arasında qurdeşənəyi — dərinin allergik mənşəli xroniki xəstəliyidir.
+A2-040,Qafiyə,Qafiyə nədir?,,Şeirdə beytlərin və ya misraların son söz və ya səslərinin uyğunluğu,"Qafiyə — şeirdə beytlərin və ya misraların son söz və ya səslərinin uyğunluğu, həmahəngliyi."
+A2-041,Sahibkarlıq,"""Sahibkar"" terminini ilk dəfə kim işlədib?",,Fransız iqtisadçısı Risar Kantilon,Sahibkar termini ilk dəfə XVIII əsrin əvvəllərində yaşamış fransız iqtisadçısı Risar Kantilon tərəfindən işlənilmişdir.
+A2-042,Plevrit,Plevrit neçə növə bölünür?,,İki: quru və eksudativ,Plevrit quru və eksudativ olmaqla iki yerə bölünür.
+A2-043,Nəbi Xəzri,Nəbi Xəzri nə vaxt Azərbaycan SSR xalq şairi adını alıb?,,1984-cü ildə,"Nəbi Ələkbər oğlu Babayev (Nəbi Xəzri) (10 dekabr 1924, Xırdalan, Bakı qəzası – 15 yanvar 2007, Bakı) — Azərbaycan şairi, nasir, dramaturq, publisist, tərcüməçi, ssenarist, 1945-ci ildən Azərbaycan Yazıçılar Birliyinin üzvü, Azərbaycan SSR xalq şairi (1984), SSRİ (1973) və Azərbaycan SSR (1982) Dövlət mükafatları laureatı."
+A2-044,Fel,Feil nəyi bildirən nitq hissəsidir?,,"İş, hal və hərəkəti","Feil — ümumqrammatik mənasına görə iş, hal və hərəkəti bildirib, zaman, şəxs və kəmiyyətcə təsriflənən əsas nitq hissəsidir."
+A2-045,Texnologiya,Texnologiyanın ən sadə forması nədir?,,Əsas alətlərin işlənib hazırlanması və istifadəsi,Texnologiyanın ən sadə forması əsas alətlərin işlənib hazırlanması və istifadəsidir.
+A2-046,Ay tutulması,Ay tutulması zamanı Yerin kölgəsinin eni nə qədərdir?,,9733 km,Yerin kölgəsinin eni 9733 km-dir.
+A2-047,"""İstiqlal"" ordeni","""İstiqlal"" ordeni hansı illərdə Azərbaycanın ən yüksək dövlət təltifi olub?",,1992–2005-ci illərdə,1992–2005-ci illərdə Azərbaycanın ən yüksək dövlət təltifi olmuşdur.
+A2-048,Ərkivan,Ərkivan qəsəbəsi hansı rayonda yerləşir?,,Masallı rayonunda,Ərkivan — Azərbaycan Respublikasının Masallı rayonunun Ərkivan qəsəbə inzibati ərazi dairəsində qəsəbə.
+A2-049,Zərbi muğamlar,Zərbi muğamların lazımi şəkildə öyrənilməməsinin əsas səbəblərindən biri nədir?,,Son illərə qədər not yazısının olmaması,"Bunun əsas səbəblərindən biri, son illərə qədər zərbi muğamların not yazısının olmamasıdır."
+A2-050,Cəmil Həsənli,Cəmil Həsənli harada anadan olub?,,Biləsuvar rayonunun Ağalıkənd kəndində,"Cəmil Poladxan oğlu Həsənli (15 yanvar 1952, Ağalıkənd, Biləsuvar rayonu) — Azərbaycan tarixçisi, siyasətçi, tarix elmləri doktoru (1992), professor (1993), Milli Şuranın qurucu üzvlərindən biri və sədri (2013), Azərbaycan Ziyalılar Forumunun həmtəsisçisi (2009), Azərbaycan Respublikası Milli Məclisinin II və III çağırış deputatı (2000–2010), Azərbaycan Respublikasının əməkdar müəllimi (2009)."
+A2-051,Karpat,Karpat dağlarının yaşı nə qədərdir?,,"1,2 milyard ilə yaxın","Karpat dağlarının yaşı 1,2 milyard ilə yaxındır."
+A2-052,Bəyimxanım Vəliyeva,Bəyimxanım Vəliyeva nə vaxt Azərbaycan Respublikasının əməkdar artisti adını alıb?,,2015-ci ildə,"Bəyimxanım Ənvər qızı Vəliyeva (20 sentyabr 1989, Bakı) — Azərbaycan xanəndəsi, sənətşünaslıq üzrə fəlsəfə doktoru, dosent, Azərbaycan Respublikasının əməkdar artisti (2015), ""Humay"" milli mükafatı laureatı (2024)."
+A2-053,Qızılbaş,Qızılbaşlar hansı sülalənin qurulmasına töhfə verib?,,Səfəvilər sülaləsinin,"Qızılbaş (türkcə kızılbaş; fars. قزلباش‎ Qezelbāš) — XV əsrin sonlarından başlayaraq Cənubi Azərbaycan, Anadolu, Ermənistan yaylası, Qafqazda çiçəklənən və Səfəvilər sülaləsinin qurulmasına töhfə verən, əsasən türkman (Azərbaycan türkü) şiə təmayüllü müxtəlif hərbi massivli qruplar."
+A2-054,Rəssam,Rəssam kimdir?,,Təsviri incəsənət sahəsində yaradıcı işçi,Rəssam (ərəb. رسام‎) — təsviri incəsənət sahəsində yaradıcı işçi.
+A2-055,McDonald's,Azərbaycanda ilk McDonald's restoranı nə vaxt açılıb?,,1999-cu ildə Bakıda,Azərbaycanda ilk McDonald's restoranı 1999-cu ildə Bakıda açılıb.
+A2-056,Fərəc Quliyev,Fərəc Quliyev hansı partiyanın qurucusu və sədridir?,,Milli Dirçəliş Hərəkatı Partiyasının,"Fərəc Quliyev və ya Fərəc Ulusoy (tam adı: Quliyev Fərəc İbrahim oğlu; 22 dekabr 1962, Üstüpü, Naxçıvan MSSR) — ictimai-siyasi xadim, istiqlalçı deputat, Azərbaycan SSR Ali Sovetinin XII çağırış deputatı, Azərbaycan Respublikasının Milli Məclisinin dördüncü və beşinci çağırış deputatı, 2013-cü və 2018-ci illərdə Azərbaycan Respublikası prezidenti seçkilərində prezidentliyə namizəd, Milli Dirçəliş Hərəkatı Partiyasının qurucusu və hazırkı sədri."
+A2-057,Sabit Rəhman,Sabit Rəhmanın əsl adı nədir?,,Mahmudov Sabit Kərim oğlu,"Mahmudov Sabit Kərim oğlu (Sabit Rəhman) (26 mart 1910, Nuxa, Yelizavetpol quberniyası – 23 sentyabr 1970, Bakı) — Azərbaycan yazıçısı, dramaturq, Azərbaycan SSR əməkdar incəsənət xadimi (1943)."
+A2-058,Maykl Cekson,Maykl Ceksonun debüt albomu hansıdır və nə vaxt çıxıb?,,"""Off the Wall"", 1979-cu ildə","1979-cu ildə debüt albomu olan ""Off the Wall""-u çıxraraq özünü dünyaya tanıdır."
+A2-059,Saib Təbrizi,Saib Təbrizi hansı dillərdə yazıb-yaradıb?,,Azərbaycan türkcəsi və fars dilində,"Saib Təbrizi (1592, Təbriz – 1676, İsfahan) — XVII əsrdə yaşamış, mənşəcə Azərbaycan türklərindən olan, Azərbaycan türkcəsi və fars dilində yazıb-yaradan klassik Azərbaycan ədəbiyyatının ən tanınmış nümayəndələrindən biri."
+A2-060,Yuqoslaviya,Yuqoslaviya hansı illərdə mövcud olub?,,1918–2003-cü illərdə,Yuqoslaviya — 1918-ci ildən 2003-cü ilə qədər Balkan yarımadasında mövcud olmuş və Adriatik dənizinə çıxışı olan Avropa dövləti.

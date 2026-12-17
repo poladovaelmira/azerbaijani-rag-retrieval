@@ -1,61 +1,61 @@
-﻿id,article_title,question,skip_reason
-A3-001,Nisbət və tənasüb,,
-A3-002,Balkan yarımadası,,
-A3-003,Azərbaycan Xalq Cümhuriyyətinin tarixi,,
-A3-004,Yardımlı rayonu,,
-A3-005,Elastiklik (iqtisadiyyat),,
-A3-006,Cəlal Əliyev,,
-A3-007,Nadirin yürüşləri,,
-A3-008,Ramana qalası,,
-A3-009,Azərbaycan Dövlət Gənc Tamaşaçılar Teatrı,,
-A3-010,Naim Süleymanoğlu,,
-A3-011,Dizel yanacağı,,
-A3-012,Uilyam Şekspir,,
-A3-013,Xristianlıqda bölünmə,,
-A3-014,Musa Yaqub,,
-A3-015,Onurğa beyni,,
-A3-016,Antalya,,
-A3-017,Məzdəkilər hərəkatı,,
-A3-018,Qiblə,,
-A3-019,Skarlatin,,
-A3-020,Krım,,
-A3-021,Qazan xanlığı,,
-A3-022,Sezən Aksu,,
-A3-023,Miqren,,
-A3-024,Quldarlıq,,
-A3-025,Yemiş,,
-A3-026,Ərtoğrul Qazi,,
-A3-027,I İbrahim (şirvanşah),,
-A3-028,Antivirus proqramı,,
-A3-029,Radiasiya,,
-A3-030,Misir piramidaları,,
-A3-031,Okeaniya,,
-A3-032,1995,,
-A3-033,Tofiq Bəhramov,,
-A3-034,Elektrik veriliş xətti,,
-A3-035,Monika Belluççi,,
-A3-036,Elçin Həmidov,,
-A3-037,Əqrəblər,,
-A3-038,Həmcins üzvlər,,
-A3-039,Ermənistan azərbaycanlıları,,
-A3-040,Qədim Roma mədəniyyəti,,
-A3-041,Evkalipt,,
-A3-042,Akrobatik gimnastika,,
-A3-043,Hemofiliya,,
-A3-044,Hind-Avropa dilləri,,
-A3-045,Fərid Qayıbov,,
-A3-046,Mübahisə,,
-A3-047,"Gümüşgöl əfsanəsi (film, 1984)",,
-A3-048,Təsbeh,,
-A3-049,"""Laçının azad olunmasına görə"" medalı",,
-A3-050,Qlaukoma,,
-A3-051,Dünyadakı uzunömürlülərin siyahısı,,
-A3-052,Azərbaycan Respublikası Daxili İşlər Nazirliyi,,
-A3-053,Həsən Əbluc,,
-A3-054,Azərbaycanın xarici siyasəti,,
-A3-055,Nisbilik nəzəriyyəsi,,
-A3-056,Kəskin qarın,,
-A3-057,Jestin tanınması,,
-A3-058,Ullusunu,,
-A3-059,Məlik Dadaşov,,
-A3-060,"Ulduz (film, 1964)",,
+﻿id,article_title,question,skip_reason,answer,evidence
+A3-001,Nisbət və tənasüb,Nisbət riyaziyyatda nəyi ifadə edir?,,Eyni vahidlə ölçülən iki ədədin və ya iki kəmiyyətin müqayisəsini,Nisbət — riyaziyyatda eyni vahidlə ölçülən iki ədədin və ya iki kəmiyyətin müqayisəsini ifadə edən anlayışdır.
+A3-002,Balkan yarımadası,Balkan yarımadasında təxminən neçə insan yaşayır?,,Təxminən 49 milyon,Bölgədə təxminən 49 milyon insan yaşayır.
+A3-003,Azərbaycan Xalq Cümhuriyyətinin tarixi,Azərbaycan Xalq Cümhuriyyəti nə qədər mövcud olub?,,23 ay (28 may 1918 – 28 aprel 1920),"Azərbaycan Xalq Cümhuriyyətinin tarixi — Azərbaycan Xalq Cümhuriyyətinin tarixi, onun yaranmasına qədərki tarix və onun mövcud olduğu 23 aylıq— 28 may 1918-ci ildən 28 aprel 1920-ci ilə qədər olan dövrü əhatə edir."
+A3-004,Yardımlı rayonu,Yardımlı rayonu ilk dəfə hansı adla və nə vaxt təşkil edilib?,,"Vərgədüz rayonu adı ilə, 8 avqust 1930-cu ildə",8 avqust 1930-cu ildə Vərgədüz rayonu adı ilə təşkil edilib.
+A3-005,Elastiklik (iqtisadiyyat),Elastikliyin dərəcəsini əks etdirən ölçü vahidi necə adlanır?,,Elastiklik əmsalı,Elastikliyin dərəcəsini əks etdirən ölçü vahidi elastiklik əmsalı adlanır.
+A3-006,Cəlal Əliyev,Cəlal Əliyev harada anadan olub?,,Naxçıvanda,"Cəlal Əlirza oğlu Əliyev (30 iyun 1928, Naxçıvan – 1 fevral 2016, Bakı) — azərbaycanlı elm, dövlət və siyasi xadim; Professor, AMEA Rəyasət Heyətinin üzvü (1980), Azərbaycan Respublikasının Milli Məclisinin I, II, III və IV çağırışlarının deputatı."
+A3-007,Nadirin yürüşləri,Nadir şah nə vaxt və harada özünü şah elan edib?,,1736-cı ildə Muğanda,Əfşarlar sülaləsinin əsasını qoyan Nadir şah 1736-cı ildə Muğanda özünü şah elan etdi və şah kimi ilk hərbi əməliyyatını əfqanıstana qarşı həyata keçirdi.
+A3-008,Ramana qalası,Ramana qəsri nə vaxt və kimin sifarişi ilə inşa edilib?,,"XIV əsrdə, Şirvanşahların sifarişi ilə","Qəsr, Şirvanşahların sifarişi ilə XIV əsrdə inşa edilmişdir."
+A3-009,Azərbaycan Dövlət Gənc Tamaşaçılar Teatrı,Azərbaycan Dövlət Milli Gənc Tamaşaçılar Teatrı nə vaxt yaranıb?,,XX əsrin 20-ci illərində,Azərbaycan Dövlət Milli Gənc Tamaşaçılar Teatrı — XX əsrin 20-ci illərində yaranmış Azərbaycan teatrı.
+A3-010,Naim Süleymanoğlu,Naim Süleymanoğlu hansı idman növü ilə məşğul olub?,,Ağır atletika,"Naim Süleymanoğlu və ya Naum Shalamanov (Bolqar dili:Наум Шаламанов) (23 yanvar 1967, Ptiçar[d] – 18 noyabr 2017, Ataşəhər) — Türkiyəli ağır atletdir."
+A3-011,Dizel yanacağı,"""Solyarka"" sözü haradan yaranıb?",,Alman dilindəki Solaröl (günəş yağı) sözündən,"""Solyarka"" sözü alman dilində Solaröl (günəş yağı) sözündən yaranıb."
+A3-012,Uilyam Şekspir,Şekspirin günümüzə çatan neçə soneti var?,,154 sonet,"Günümüzə çatan əsərləri, bəzi birgə yazılanlarla birlikdə 38 pyes, 154 sonet, iki uzun hekayə, şeir və bir neçə mənbəsiz şeirlər əhatə eləyir."
+A3-013,Xristianlıqda bölünmə,Ortodoksal kilsə nə vaxt pravoslav və katolik kilsələrinə bölünüb?,,1054-cü ildə,"1054-cü ildə ortodoksal kilsə parçalanaraq, pravoslav kilsəsi və katolik kilsəsi olmaq üzrə ikiyə bölünmüşdür."
+A3-014,Musa Yaqub,Musa Yaqub nə vaxt Azərbaycan Respublikasının Xalq şairi adını alıb?,,2019-cu ildə,"Yaqubov Müsavat Səfiməmməd oğlu (Musa Yaqub; 10 may 1937, Buynuz, İsmayıllı rayonu – 7 may 2021, Buynuz, İsmayıllı rayonu) — Azərbaycan şairi, Azərbaycan Yazıçılar Birliyinin üzvü (1970), Milli Məclisin deputatı (1995–2000), Azərbaycan Respublikasının Xalq şairi (2019)."
+A3-015,Onurğa beyni,Onurğa beyni harada yerləşir?,,Onurğa kanalında,Onurğa kanalında yerləşmişdir.
+A3-016,Antalya,Antalya ərazicə Türkiyənin neçənci böyük şəhəridir?,,Altıncı,Ərazicə Türkiyənin altıncı böyük şəhəridir.
+A3-017,Məzdəkilər hərəkatı,Məzdəkilər hərəkatı hansı illərdə baş verib?,,481–529-cu illərdə,Məzdəkilər hərəkatı — Məzdəkin rəhbərliyi ilə 481 – 529-cu illərdə Sasani zülmünə və feodallara qarşı baş vermiş hərəkatdır.
+A3-018,Qiblə,İslamın ilk vaxtlarında qiblə hansı məscid olub?,,Əl-Əqsa məscidi,İslamın ilk vaxtlarında qiblə Əl-Əqsa məscidi olmuşdur.
+A3-019,Skarlatin,Skarlatinin törədicisi nədir?,,A qrupuna mənsub beta hemolitik streptokoklar,Xəstəliyin törədicisi A qrupuna mənsub beta hemolitik streptokoklardır.
+A3-020,Krım,Krım yarımadası materikə nə vasitəsilə birləşir?,,Or bərzəxi vasitəsilə,Yarımada Or bərzəxi vasitəsilə materikə birləşir.
+A3-021,Qazan xanlığı,Qazan xanlığı hansı dövlətin varislərindən biridir?,,Qızıl Orda dövlətinin,Qazan xanlığı və ya Kazan xanlığı — Qızıl Orda dövlətinin varislərindən biri olan türk dövləti.
+A3-022,Sezən Aksu,Sezən Aksunun musiqi karyerasında neçə albom nəşr olunub?,,23 albom,Sezən Aksunun musiqi karyerasında 23 albom nəşr olunmuşdur.
+A3-023,Miqren,"""Miqren"" sözü hansı mənadan götürülüb?",,"Yunan dilində ""başın yarısı"" mənasını verən hemikraniya sözündən","""Miqren"" sözü fransız mənşəli olub, öz növbəsində yunan dilində ""başın yarısı"" mənasını verən ἡμικρανία (hemikraniya) sözündən götürülmüşdür."
+A3-024,Quldarlıq,Quldarlıq quruluşu ən yüksək inkişaf pilləsinə harada çatıb?,,Qədim Yunanıstan və Qədim Romada,Bu quruluş özünün ən yüksək inkişaf pilləsinə Qədim Yunanıstan və Qədim Romada çatmışdır.
+A3-025,Yemiş,Yemiş hansı cinsə aid bitki növüdür?,,Xiyar cinsinə,Yemiş (lat. Cucumis melo) — bitkilər aləminin balqabaqçiçəklilər dəstəsinin balqabaqkimilər fəsiləsinin xiyar (cins) cinsinə aid bitki növü.
+A3-026,Ərtoğrul Qazi,Ərtoğrul Qazi kimin atası olub?,,Osmanlı imperiyasının qurucusu Osman Qazinin,"Ərtoğrul Qazi və ya Ərtoğrul bəy (bilinmir, Əhlat – təq. 1281, təq. 1280 və ya 1288, Söğüt, Biləcik ili) — Oğuz türklərinin Qayı boyunun başçısı, Osmanlı imperiyasının qurucusu Osman Qazinin atası."
+A3-027,I İbrahim (şirvanşah),I İbrahim Şirvanşahlar dövlətinin neçənci hökmdarı olub?,,34-cü,"I İbrahim (Şəki – 15 sentyabr 1417, Şamaxı) — Şirvanşahlar dövlətinin 34-cü hökmdarı."
+A3-028,Antivirus proqramı,Kompüter virusları hansı məqsədlərlə yaradılır?,,"İntiqam, kommersiya, özünü təsdiq","Viruslar 3 məqsəqlə yaradılır: intiqam, kommersiya, özünü təsdiq."
+A3-029,Radiasiya,Təbii radiasiya fonunun formalaşmasında ilkin yeri nə tutur?,,Kosmik şüalar,"Radiasiya fonunun təbii mühitdə formalaşmasında ilkin yeri kosmik şüalar, yəni atmosferə düşən böyük enerjili zərrəciklər tutur."
+A3-030,Misir piramidaları,Giza ehramlarının ən alçağı hansıdır və hündürlüyü nə qədərdir?,,"Mikerin ehramı, 62 metr",Giza ehramları arasında ən alçaq ehram olan Mikerin ehramı isə 62 metrdir və firon Xefrenin oğlu üçün tikilmişdir.
+A3-031,Okeaniya,Okeaniya bölgəsinə hansı ərazilər aid edilir?,,Sakit Okean adaları və bəzən Avstraliya,Okeaniya — Sakit Okean adalarının və bəzən Avstraliyanın da aid edildiyi coğrafi və geosiyasi bölgə.
+A3-032,1995,Windows 95 əməliyyat sistemi nə vaxt istifadəyə buraxılıb?,,1995-ci il 24 avqustda,24 avqust – Microsoft şirkəti Windows 95 əməliyyat sistemini istifadəyə buraxır.
+A3-033,Tofiq Bəhramov,Tofiq Bəhramov dünya futbol tarixində hansı ilkə imza atıb?,,Adına heykəl olan və adı stadiona verilən ilk hakimdir,"O, dünya futbol tarixində adına heykəl olan və adı stadiona verilən ilk hakimdir."
+A3-034,Elektrik veriliş xətti,Elektrik veriliş xətləri nə üçün nəzərdə tutulub?,,Elektrik enerjisini ötürmək və (və ya) paylamaq üçün,Elektrik veriliş xətləri – elektrik stansiyasının və ya yarımstansiyasının hüdudlarından kənara çıxan və elektrik enerjisini ötürmək və (və ya) paylamaq üçün nəzərdə tutulmuş hava və kabel elektrik verilişi xətti
+A3-035,Monika Belluççi,"Monika Belluççi ""Matris"" filmlərində hansı rolda çəkilib?",,Persefona,"Beluççi 2003-cü il istehsalı ""Matris: Yenidən yükləmə"" və ""Matris: İnqilab"" elmi fantastika filmlərində Persefona rolunda çəkilmişdir."
+A3-036,Elçin Həmidov,"Elçin Həmidov ""Məhəllə"" film seriyasında hansı personajı canlandırıb?",,Məzi,"Parni iz Baku, Planet Parni iz Baku KVN klublarında və Məhəllə film seriyasında canlandırdığı Məzi personajı ilə populyarlıq qazanmış və yaddaşlarda qalmışdır."
+A3-037,Əqrəblər,Əqrəblərin neçə növü məlumdur?,,600-ə qədər,Əqrəblərin 600-ə qədər növü məlumdur.
+A3-038,Həmcins üzvlər,Həmcins üzvlər ən azı neçə olur?,,İkidən az olmur,"ç) həmcins üzvlər ikidən az olmamaqla, qeyri-məhdud kəmiyyətə malik olur."
+A3-039,Ermənistan azərbaycanlıları,1916-cı ildə İrəvan quberniyasında neçə azərbaycanlı yaşayırdı?,,373582 nəfər,1916-cı ildə İrəvan quberniyasında azərbaycanlıların sayı 373582 nəfər idi.
+A3-040,Qədim Roma mədəniyyəti,Qədim Roma memarlığında günbəzin ən gözəl nümunəsi hansıdır?,,Panteon,Allahların məbədi sayılan və indiyə qədər qalan Panteon günbəzin ən gözəl nümunəsidir.
+A3-041,Evkalipt,Evkalipt hansı fəsiləyə aid bitki cinsidir?,,Mərsinkimilər fəsiləsinə,Evkalipt (lat. Eucalyptus) — bitkilər aləminin mərsinçiçəklilər dəstəsinin mərsinkimilər fəsiləsinə aid bitki cinsi.
+A3-042,Akrobatik gimnastika,Akrobatik gimnastika olimpiya idman növüdürmü?,,"Xeyr, qeyri-olimpiya idman növüdür",Akrobatik gimnastika — musiqi müşayiəti və xoreoqrafiya elementləri ilə cilalanmış hərəkətlərin tərəfdaşlıqla icra olunduğu qeyri-olimpiya idman növüdür.
+A3-043,Hemofiliya,Hemofiliya nə nəticəsində yaranır?,,X xromosomunda bir genin dəyişilməsi nəticəsində,Hemofiliya X xromosomunda bir genin dəyişilməsi nəticəsində yaranır.
+A3-044,Hind-Avropa dilləri,Hind-Avropa dil ailəsi neçə budağa ayrılır?,,13 budağa,"Hind-Avropa dil ailəsi – Hind-Avropa dil ailəsi 13 budağa ayrılır: hind, iran, slavyan, baltik, alman, kelt, italyan, roman, alban, yunan, erməni, anadolu və toxar."
+A3-045,Fərid Qayıbov,Fərid Qayıbov nə vaxtdan Avropa Gimnastikasının prezidentidir?,,2017-ci ildən,"Fərid Fazil oğlu Qayıbov (24 aprel 1979, Bakı) — Azərbaycan Respublikasının gənclər və idman naziri (2021-ci ildən (16 fevral 2024-cü ildə Azərbaycan Respublikası Nazirlər Kabinetinin yeni tərkibi haqqında Azərbaycan Respublikası Prezidentinin Sərəncamına əsasən yenidən gənclər və idman naziri təyin edilmişdir)), Avropa Gimnastikasının prezidenti (2017-ci ildən (2022 və 2025-ci ildə Avropa Gimnastikasının Konqresində keçirilən seçkilərdə təkrar təşkilatın prezidenti seçilib)), Dünya Gimnastikasının İcra Komitəsinin üzvü (2017-ci ildən)."
+A3-046,Mübahisə,Mübahisə nədir?,,"Fikirlərin, mövqelərin kəsişməsi","Mübahisə — fikirlərin, mövqelərin kəsişməsi."
+A3-047,"Gümüşgöl əfsanəsi (film, 1984)","""Gümüşgöl əfsanəsi"" filminin rejissoru kimdir?",,Eldar Quliyev,Gümüşgöl əfsanəsi — rejissor Eldar Quliyevin 1984-cü ildə çəkdiyi bədii film.
+A3-048,Təsbeh,Müsəlman təsbehləri neçə muncuqdan ibarət olur?,,"11, 33 və 99 muncuqdan","Müsəlman təsbehləri 11, 33 və 99 muncuqdan ibarət olur və bu say Allahın doğsan doqquz adının rəmzi kimi qəbul edilir."
+A3-049,"""Laçının azad olunmasına görə"" medalı","""Laçının azad olunmasına görə"" medalı nə münasibətilə təsis edilib?",,İkinci Qarabağ müharibəsində qələbə münasibətilə,İkinci Qarabağ müharibəsində qələbə münasibətilə təsis edilmişdir.
+A3-050,Qlaukoma,Qlaukoma xalq arasında necə adlanır?,,Göz təzyiqi və ya qarasu,Xalq arasında göz təzyiqi və ya qarasu olaraq adlandırılan qlaukoma dünyada 45 milyon insana təsir etmiş bir göz xəstəliyidir.
+A3-051,Dünyadakı uzunömürlülərin siyahısı,Kişilərin orta ömrünün ən yüksək olduğu ölkələr hansılardır?,,İsveçrə və İslandiya (81 il),"İsveçrə və İslandiyada kişilər orta hesabla 81 il ömür sürürlər ki, bu da dünyada ən yüksək göstərici sayılır."
+A3-052,Azərbaycan Respublikası Daxili İşlər Nazirliyi,Azərbaycan Respublikasının Daxili İşlər Nazirliyi hansı sahədə səlahiyyətləri həyata keçirir?,,"İctimai qaydanın və təhlükəsizliyin təmin edilməsi, cinayətlərin qarşısının alınması və açılması","Azərbaycan Respublikasının Daxili İşlər Nazirliyi — Azərbaycanda ictimai qaydanın və ictimai təhlükəsizliyin təmin edilməsi, cinayətlərin qarşısının alınması və açılması sahəsində Azərbaycan Respublikasının qanunları ilə müəyyən edilmiş səlahiyyətləri həyata keçirən mərkəzi icra hakimiyyəti orqanı."
+A3-053,Həsən Əbluc,Həsən Əbluc harada anadan olub?,,Təbrizdə,"Həsən Abbasqulu oğlu Əbluc (22 aprel 1942, Təbriz – 13 mart 1994, Bakı) — Azərbaycan aktyoru və rejissoru, bədii qiraət ustası, pedaqoq, Azərbaycan SSR əməkdar artisti (1979)."
+A3-054,Azərbaycanın xarici siyasəti,Azərbaycan nə vaxt müstəqil dövlət elan edilib?,,1991-ci il 18 oktyabrda,1991-ci ilin 18 oktyabrında Azərbaycan müstəqil dövlət elan edildi.
+A3-055,Nisbilik nəzəriyyəsi,Nisbilik nəzəriyyəsi Eynşteynin hansı iki nəzəriyyəsini əhatə edir?,,Xüsusi və ümumi nisbilik,"Bu nəzəriyyə, adətən, Albert Eynşteynin bir-biri ilə əlaqəli iki nəzəriyyəsini: xüsusi və ümumi nisbiliyi əhatə edir."
+A3-056,Kəskin qarın,Kəskin qarın zamanı nəyə ehtiyac duyulur?,,Təcili diaqnostikaya və çox vaxt cərrahi əməliyyata,Kəskin qarın zamanı təcili diaqnostikaya və çox vaxt cərrahi əməliyyata ehtiyac duyulur .
+A3-057,Jestin tanınması,Dil yarandıqdan sonra jesttanıma ilə ünsiyyətin dairəsi necə dəyişib?,,Tədricən daralıb,"Dil yaranandan sonra jesttanıma ilə ünsiyyətin dairəsi tədricən daralmışdır, lakin jesttanıma üzərində işarə mədəniyyətinin müstəqil növləri formalaşmışdır."
+A3-058,Ullusunu,Ullusunu kimin oğlu olub?,,Manna dövlətinin III hökmdarı İranzunun,"Ullusunu – Manna dövlətinin III hökmdarı İranzunun oğlu, Azanın qardaşı"
+A3-059,Məlik Dadaşov,Məlik Dadaşov əsasən hansı rolların ifaçısıdır?,,Mənfi rolların,Əsasən mənfi rolların ifaçısıdır.
+A3-060,"Ulduz (film, 1964)","""Ulduz"" filminin əsas çəkilişləri harada aparılıb?",,Astara rayonunda,Filmin əsas çəkilişləri Astara rayonunda aparılıb.

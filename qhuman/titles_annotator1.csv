@@ -1,61 +1,61 @@
-﻿id,article_title,question,skip_reason
-A1-001,Molyusklar,,
-A1-002,Əkrəm Əylisli,,
-A1-003,Karbon turşuları,,
-A1-004,Malyariya,,
-A1-005,Penisillin,,
-A1-006,Məhəmməd Mehdi,,
-A1-007,Böyük ipək yolu,,
-A1-008,Səlcuqlular,,
-A1-009,Vilayət Quliyev,,
-A1-010,Daxili yanma mühərriki,,
-A1-011,Saç,,
-A1-012,Maddələr mübadiləsi,,
-A1-013,Günəş enerjisi,,
-A1-014,The Beatles,,
-A1-015,Maştağa,,
-A1-016,OSI,,
-A1-017,Formula 1,,
-A1-018,İnsulin,,
-A1-019,Dilqəm Əsgərov və Şahbaz Quliyevin girov götürülməsi,,
-A1-020,Koreya dili,,
-A1-021,Əli və Nino,,
-A1-022,Arıçılıq,,
-A1-023,Bədr döyüşü,,
-A1-024,Bosfor,,
-A1-025,Toçka (taktiki raket kompleksi),,
-A1-026,Şarl de Qoll,,
-A1-027,Qiyamət günü,,
-A1-028,Modernizm,,
-A1-029,Azərbaycan relyefi,,
-A1-030,Səyavuş Şəfiyev,,
-A1-031,Yapon dili,,
-A1-032,Genetika,,
-A1-033,Avstraliya və Okeaniya,,
-A1-034,Usuliddin,,
-A1-035,Oktavian Avqust,,
-A1-036,Sibel Can,,
-A1-037,Frans Şubert,,
-A1-038,Balaca şahzadə,,
-A1-039,Dama (oyun),,
-A1-040,PHP,,
-A1-041,Kirlənmə,,
-A1-042,Molekulyar-kinetik nəzəriyyə,,
-A1-043,Füzuli,,
-A1-044,Himalay dağları,,
-A1-045,Yanacaq-energetika sənayesi,,
-A1-046,At,,
-A1-047,Morj,,
-A1-048,Bayat qalası,,
-A1-049,Bitki,,
-A1-050,Qrenlandiya,,
-A1-051,Qafan rayonu,,
-A1-052,Kolxida,,
-A1-053,Aqil Abbas,,
-A1-054,Səməd Seyidov,,
-A1-055,Twitter,,
-A1-056,Arsak,,
-A1-057,T-72,,
-A1-058,Kapitan Qrantın uşaqları (roman),,
-A1-059,Fateh Sultan Mehmed,,
-A1-060,Rene Dekart,,
+﻿id,article_title,question,skip_reason,answer,evidence
+A1-001,Molyusklar,Molyusk bədəni hansı hissələrə bölünür?,,"Üç hissə: baş, gövdə və ayaq","Bədən üç hissədən – baş, gövdə və ayaqdan ibarətdir."
+A1-002,Əkrəm Əylisli,Əkrəm Əylisli harada doğulub?,,Ordubad rayonunun Yuxarı Əylis kəndində,Əkrəm Əylisli 6 dekabr 1937-ci ildə Ordubad rayonunun Yuxarı Əylis kəndində anadan olmuşdur.
+A1-003,Karbon turşuları,Karbon turşuları niyə turşudur?,,Tərkibində karboksil qrupu var,Xüsusən onlara turşuluq xassəsini verən karboksil qrupunun olması müəyyənləşdirilmişdir.
+A1-004,Malyariya,Malyariya insana necə keçir?,,Anopheles cinsindən olan ağcaqanadlarla,Malyariya parazitləri bir xəstə insandan sağlam insana adətən Anopheles cinsindən olan ağcaqanadların vasitəsilə ötürülür.
+A1-005,Penisillin,Penisilin nə vaxt aşkarlanıb?,,1928-ci ildə,Penisillin — 1928-ci ildə Aleksandr Fleminq tərəfindən kəşf olunan antibiotik.
+A1-006,Məhəmməd Mehdi,Məhəmməd Mehdi kim olub?,,İmamət məqamına sahib biri olub.,"Mehdi, atası (Həsən ibn Əli əl-Əskəri) öldükdən sonra imamət məqamına sahib olmuş və sonra da qeybə çəkilmişdir."
+A1-007,Böyük ipək yolu,Böyük ipək yolu ilə nələr daşınıb?,,"ipək, yəşim, çini, çay və ədviyyat, atlar, şüşə məmulatları, toxuculuq məhsulları və digər mallar","Bu yollarla Şərqdən Qərbə ipək, yəşim, çini, çay və ədviyyat, Qərbdən Şərqə isə atlar, şüşə məmulatları, toxuculuq məhsulları və digər mallar daşınıb."
+A1-008,Səlcuqlular,Səlcuqlular qurucusu kim olub?,,Türk sərkərdəsi Səlcuq,Bu tayfa adını türk sərkərdəsi olan Səlcuğun adından götürmüşdür.
+A1-009,Vilayət Quliyev,Vilayət Quliyev nə vaxt doğulub?,,1952-ci il 5 noyabrda,Vilayət Quliyev 1952-ci il noyabrın 5-də Ağcabədi rayonunun Ağcabədi qəsəbəsində fəhlə ailəsində anadan olmuşdur.
+A1-010,Daxili yanma mühərriki,Daxili yanma mühərriki nədir?,,Yanacağın yanmasından alınan enerjini mexaniki enerjiyə çevirən qurğu,Daxili yanma mühərriki — ardıcıl olaraq yanacağın yanmasından alınan enerjini mexaniki enerjiyə çevirən qurğudur.
+A1-011,Saç,Saç böyüməsi neçə addıma bölünür?,,"Üç addıma: birinci aktiv böyümə, ikinci aralıq dövr, üçüncü saç böyüməsinin tam dayanması","Birinci mərhələ aktiv böyümədi, ikinci — aralıq dövrüdü, bu mərhələdə saç daha böyümür, amma əmcəyin hüceyrələri fəaliyyət göstərir, sonuncu mərhələ — saçın böyüməsinin tam dayandırılması."
+A1-012,Maddələr mübadiləsi,Maddələr mübadiləsi necə icra olunur?,,Canlıda həyatın davam etdirilməsi əsnasında baş verən kimyəvi proseslərlə,"Maddələr mübadiləsi, istehsal dağıtma (və ya assimilyasiya etmə) canlıda həyatın davam etdirilməsi əsnasında reallaşan bütün kimyəvi proseslərdir."
+A1-013,Günəş enerjisi,Günəş enerjisini digər enerji növlərindən nə fərqləndirir?,,"Parnik effekti yaranmır, havanın çirklənməsi baş vermir, istilik aşağı atmosfer qatlarına yayılmır","Günəş enerjisinin istifadəsinin üstünlüyü ondadır ki, günəş qurğuları işləyən zaman parnik effekti yaranmır, havanın çirklənməsi baş vermir, istilik aşağı atmosfer qatlarına yayılmır."
+A1-014,The Beatles,"Rolling Stone jurnalının ""Bütün dövrlərin 100 ən yaxşı sənətçisi"" siyahısında The Beatles neçənci yerdədir?",,Birinci (I) yerdə,"2004-cü ildə tanınmış Rolling Stone jurnalının apardığı sorğular əsasında tərtib edilən ""Bütün dövrlərin 100 ən yaxşı sənətçisi"" siyahısında Beatles-i I yerə layiq görmüşdür."
+A1-015,Maştağa,Maştağa qəsəbəsi Bakının hansı rayonunda yerləşir?,,Sabunçu rayonunda,Maştağa — Azərbaycan Respublikasının Bakı şəhəri Sabunçu rayonunun Maştağa qəsəbə inzibati ərazi dairəsində qəsəbə.
+A1-016,OSI,OSI modeli nə vaxt və kim tərəfindən yaradılıb?,,1983-cü ildə Beynəlxalq standartlaşma institutu tərəfindən,1983-cü ildə Beynalxalq standartlaşma institutu tərəfindən yaradılmışdır.
+A1-017,Formula 1,Formula-1 üzrə ilk dünya çempionatının birinci yarışı nə vaxt və harada keçirilib?,,1950-ci il mayın 13-də Böyük Britaniyanın Silverstoun trasında,İlk dünya çempionatının birinci yarışı 1950-ci il mayın 13-də Böyük Britaniyanın Silverstoun trasında baş tutub.
+A1-018,İnsulin,İnsulin hansı xəstəliyin müalicəsində geniş istifadə olunur?,,Şəkərli diabet,Şəkərli diabet xəstəliyinin müalicəsində geniş istifadə olunur.
+A1-019,Dilqəm Əsgərov və Şahbaz Quliyevin girov götürülməsi,Dilqəm Əsgərov və Şahbaz Quliyev nə vaxt Bakıya gətirilib?,,2020-ci il dekabrın 14-də,2020-ci il dekabrın 14-də erməni girovluğunda saxlanılan Şahbaz Quliyev və Dilqəm Əsgərovun təyyarə ilə Bakıya gətirilməsi təmin edilmişdir.
+A1-020,Koreya dili,Koreya dilinin fonoloji sistemi neçə fonemdən ibarətdir?,,40 fonemdən,Koreya dilinin fonoloji sistemi 40 fonemdən ibarətdir.
+A1-021,Əli və Nino,"""Əli və Nino"" romanı ilk dəfə nə vaxt, harada və hansı dildə nəşr edilib?",,"1937-ci ildə Vyanada, alman dilində",Əli və Nino — ilk dəfə 1937-ci ildə Vyanada alman dilində E. P. Tal Verlaq tərəfindən nəşr edilən və indiyədək dünyanın 33 dilinə tərcümə edilən məhəbbət romanıdır.
+A1-022,Arıçılıq,Arıçılıq nədir?,,"Arı məhsullarından faydalanmaq, arıya qulluq, bəsləmə və qoruma fəaliyyəti","Arıçılıq — arı məhsullarından faydalanmaq, arıya qulluq, bəsləmə, qoruma, onun daha çox səmərə verməsi istiqamətində fəaliyyətdir."
+A1-023,Bədr döyüşü,Bədr döyüşü kimlər arasında baş verib?,,Müsəlmanlarla məkkəli bütpərəstlər arasında (onların ilk döyüşü),Bədr döyüşü (ərəb. غزوة بدر‎) — müsəlmanların məkkəli bütpərəstlərlə ilk döyüşü.
+A1-024,Bosfor,Bosfor hansı dənizləri birləşdirir?,,Qara dəniz və Mərmərə dənizini,Bosfor (türk. İstanbul Boğazı və ya türk. Boğaziçi) — Qara dəniz və Mərmərə dənizini bir-birləri ilə əlaqələndirən su keçidi.
+A1-025,Toçka (taktiki raket kompleksi),Toçka sisteminin yüklənməsi və hazır vəziyyətə gətirilməsi nə qədər vaxt aparır?,,16 dəqiqə,Sistemin yüklənməsi və hazır vəziyyətə gətirilməsi üçün 16 dəqiqə vaxt lazım olur.
+A1-026,Şarl de Qoll,Şarl de Qoll hansı illərdə Fransanın prezidenti olub?,,1959–1969-cu illərdə,"O, 1959–69-cu illərdə Fransanın prezidenti kimi yeni respublikanın formalaşmasında böyük rol oynamışdır."
+A1-027,Qiyamət günü,Qurani Kərimdə Qiyamət günü hansı adlarla vurğulanır?,,"Saat, Hesab günü, Hökm (cəza) günü, Qərar günü, Toplanma günü və Sur`a üfləndiyi gün","Qiyamət günü haqda Qurani Kərimdə Saat,Hesab günü, Hökm (cəza)günü, Qərar günü Toplanma günü və Sur`a üfləndiyi gün kimi sözlərlə vurğulanmışdır."
+A1-028,Modernizm,Modernizm hansı dövrdə yaranmış cərəyandır?,,XIX yüzilliyin sonu — XX yüzilliyin birinci yarısında,"Modernizm (it. modernismo — ""müasir cərəyan""; lat. modernus — ""müasir"") — XIX yüzilliyin sonu — XX yüzilliyin birinci yarısında incəsənətdə, ədəbiyyatda və fəlsəfədə keçmiş tarixi ənənələrdən ayrılma ilə müşayiət edilən cərəyandır."
+A1-029,Azərbaycan relyefi,Azərbaycan ərazisinin orta hündürlüyü nə qədərdir?,,657 m,Orta hündürlük 657 m-dir.
+A1-030,Səyavuş Şəfiyev,Səyavuş Şəfiyev nə vaxt Azərbaycan SSR əməkdar artisti adını alıb?,,1979-cu ildə,"Səyavuş Məmməd oğlu Şəfiyev (1 sentyabr 1937, Bakı – 24 noyabr 2001, Moskva) — Azərbaycan aktyoru, sirk ustası, Azərbaycan SSR əməkdar artisti (1979)."
+A1-031,Yapon dili,Yapon dilində neçə milyon insan danışır?,,125 milyon,Bu dildə 125 milyon insan danışır.
+A1-032,Genetika,Genetika nəyi öyrənir?,,"Orqanizmlərin genlərini, irsiyyət və gen dəyişkənliyini","Genetika — orqanizmlərin genlərini, irsiyyət və gen dəyişkənliyini öyrənən biologiyanın bir sahəsidir."
+A1-033,Avstraliya və Okeaniya,Okeaniya bölgəsinə hansı ərazilər aid edilir?,,Sakit Okean adaları və bəzən Avstraliya,Okeaniya — Sakit Okean adalarının və bəzən Avstraliyanın da aid edildiyi coğrafi və geosiyasi bölgə.
+A1-034,Usuliddin,Üsuliddin nə deməkdir?,,"İslamda ""dinin əsasları""","Üsuliddin (ərəb. أصول الدين‎; Usul əl-Din) — İslamda ""dinin əsasları"" deməkdir."
+A1-035,Oktavian Avqust,Oktavian Avqustun əsl adı nə olub?,,Qay Oktavi,Əsl adı Qay Oktavi olan Avqust pleybeylərin ekvit qoluna mənsub köklü və varlı bir ailədə dünyaya göz açdı.
+A1-036,Sibel Can,Sibel Can karyerasına nə ilə başlayıb?,,Rəqqasəliklə,"Karyerasına rəqqasəliklə başlayan Sibel, hazırda aktrisa, müğənni və aparıcıdır."
+A1-037,Frans Şubert,Frans Şubert neçə tamamlanmış simfoniyanın müəllifidir?,,Səkkiz,"6000-ə yaxın Leyder (Leider), səkkiz tamamlanmış simfoniya, məşhur ""Tamamlanmamış simfoniya"", liturgik musiqi, opera və çoxsaylı kamera və solo piano musiqisinin müəllifidir."
+A1-038,Balaca şahzadə,"""Balaca şahzadə"" ilk dəfə nə vaxt və harada çap olunub?",,6 aprel 1943-cü ildə Nyu-Yorkda,İlk dəfə 6 aprel 1943-cü ildə Nyu-Yorkda çap olunub.
+A1-039,Dama (oyun),Dama oyunu əsasən hansı ölkələrdə geniş yayılıb?,,Rusiya və Niderlandda,Bu oyun növü əsasən Rusiya və Niderlandda geniş yayılmışdır.
+A1-040,PHP,PHP dilini kim və nə vaxt ortaya çıxarıb?,,"Rasmus Lerdorf, 1995-ci ildə",1994-cü ildə Rasmus Lerdorf CGI alətlərini yazmağa başladı və daha sonra 1995-ci ildə onları mükəmməlləşdirərək PHP dilini ortaya çıxartdı.
+A1-041,Kirlənmə,Çirklənmənin birbaşa obyektləri hansılardır?,,"Hava, su və torpaq","Çirklənmənin birbaşa obyektləri bioloji toplumun yaşadığı hava, su və torpaqdır."
+A1-042,Molekulyar-kinetik nəzəriyyə,Molekulyar-kinetik nəzəriyyə nə vaxt yaranıb?,,XIX əsrdə,"Molekulyar-kinetik nəzəriyyə (və ya qazların kinetik nəzəriyyəsi) — XIX əsrdə yaranan və maddənin, əsasən də qazların quruluşuna nəzər salan nəzəriyyə."
+A1-043,Füzuli,Füzuli nədən vəfat edib və harada dəfn olunub?,,Taun xəstəliyindən; Kərbəlada dəfn olunub,1556-cı ildə Füzuli taun xəstəliyindən vəfat etmiş və Kərbəlada dəfn olunmuşdur.
+A1-044,Himalay dağları,Himalay dağlarının uzunluğu nə qədərdir?,,2400 km,"Pakistan, Hindistan, Çin, Nepal və Butandan keçən 2400 km uzunluğundakı Himalay dağlarının buzlaqları Asiyanın ən böyük 9 çayını qidalandırır."
+A1-045,Yanacaq-energetika sənayesi,Neftin ölçü vahidi nədir?,,Barel (1 barel = 159 litr),Neftin ölçü vahidi Bareldir.(1 barel = 159 litr).
+A1-046,At,At hansı fəsiləyə aiddir?,,Atlar (Equidae) fəsiləsinə,At (lat. Equus) — Təkdırnaqlılar dəstəsinin atlar (lat. Equidae) fəsiləsinin yeganə müasir cinsi.
+A1-047,Morj,Morjun arealı əsasən harada yerləşir?,,Arktika qurşağında,Arealı əsasən Arktika qurşağında yerləşir.
+A1-048,Bayat qalası,Bayat qalası harada yerləşir?,,Tərtər rayonunun Kəbirli kəndində,Tərtər rayonunun Kəbirli kəndində yerləşir.
+A1-049,Bitki,Bitkilər hansı klada aid aləmdir?,,Arxeplastidlər kladına,Bitkilər (lat. Plantae) — arxeplastidlər kladına aid aləm.
+A1-050,Qrenlandiya,Qrenlandiyanın sahəsi nə qədərdir?,,2 166 086 km²,"Sahəsi 2 166 086 km², dünyanın ən böyük adası."
+A1-051,Qafan rayonu,Qafan rayonu nə vaxt təşkil olunub?,,1930-cu il sentyabrın 9-da,Zəngəzur Ermənistana verildikdən sonra Qafan rayonu inzibati ərazi kimi 1930-cu il sentyabrın 9-da təşkil olunmuşdur.
+A1-052,Kolxida,Kolxida adı ilk dəfə harada qeyd olunub?,,"Urartu padşahı II Sardurinin e.ə. 764-cü ilə aid kitabəsində (""Kulxa"" şəklində)",İlk dəfə Urartu padşahı II Sardurinin e.ə. 764-cü ilə aid kitabəsində bu coğrafi ad “Kulxa” şəklində qeyd olunmuşdur.
+A1-053,Aqil Abbas,Aqil Abbas harada anadan olub?,,Ağcabədi rayonunun Boyat kəndində,"Aqil Məhəmməd oğlu Abbas (1 aprel 1953, Boyat, Ağcabədi rayonu) — azərbaycanlı dövlət xadimi, yazıçı, jurnalist, Azərbaycan Respublikasının Milli Məclisinin III, IV, V,VI və VII çağırış üzvü."
+A1-054,Səməd Seyidov,Səməd Seyidov hansı illərdə Azərbaycan Dillər Universitetinin rektoru olub?,,2000–2015-ci illərdə,"Seyidov Səməd İsmayıl oğlu (18 yanvar 1964, Bakı) — Azərbaycan Respublikası Milli Məclisinin Beynəlxalq münasibətlər və parlamentlərarası əlaqələr komitəsinin sədri, Azərbaycan Respublikasının Avropa Şurası Parlament Assambleyasındakı nümayəndə heyətinin rəhbəri, psixologiya elmləri doktoru, professor, Azərbaycan Dillər Universitetinin rektoru (2000–2015), Beynəlxalq Psixoloqlar Assosiasiyasının üzvü."
+A1-055,Twitter,Twitter İlon Maska neçəyə satılıb?,,44 milyard dollara,25 aprel 2022-ci ildə Twitter direktorlar şurası şirkətin İlon Maska 44 milyard dollara satılmasına razılaşdı.
+A1-056,Arsak,Arsak hansı çaylar arasında yerləşmiş tarixi vilayətdir?,,Kür və Araz çayları arasında,"Arsak, Arsax (erm. Արցախ, Arc'ax) və ya Orxistena (yun. Ὀρχιστηνή) — Kür və Araz çayları arasındakı dağlıq ərazilərdə yerləşmiş qədim və erkən orta əsr tarixi vilayəti."
+A1-057,T-72,T-72 tankının istehsalına nə vaxt başlanılıb?,,1971-ci ildə,İstehsalına ilk dəfə 1971-ci ildə başlanmışdır.
+A1-058,Kapitan Qrantın uşaqları (roman),"""Kapitan Qrantın uşaqları"" romanını kim və nə vaxt yazıb?",,"Jül Vern, 1867–1868-ci illərdə","""Kapitan Qrantın uşaqları"" (fr. Les Enfants du capitaine Grant) — fransız yazıçısı Jül Vern tərəfindən 1867-1868-ci illərdə yazılmış roman."
+A1-059,Fateh Sultan Mehmed,Fateh Sultan Mehmed İstanbulu neçə yaşında fəth edib?,,21 yaşında,II Mehmed 21 yaşında İstanbulu fəth edərək 1000 illik Bizans imperiyasına son verdi və bu hadisə bir çox tarixçi tərəfindən Orta Çağın sonu Yeni Çağın başlanğıcı olaraq qəbul edildi.
+A1-060,Rene Dekart,Rene Dekart hansı sahələrdə fəaliyyət göstərib?,,"Fəlsəfə, riyaziyyat, fizika və fiziologiya","Rene Dekart (fr. René Descartes; 31 mart 1596[…], Dekart[d], Turen[d] – 11 fevral 1650[…], Stokholm[…]) — fransız filosofu və riyaziyyatçısı, fiziki və fizioloqu."
