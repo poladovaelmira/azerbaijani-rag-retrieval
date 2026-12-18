@@ -1,0 +1,159 @@
+# Lexical, Dense and Hybrid Retrieval for RAG in Azerbaijani
+
+Master's research project (UFAZ). Authors: Elmira Poladova, Roza Huseynzada. Supervisor: Yusif Ibrahimov.
+
+> **Status: draft.** The retrieval experiments are finished and frozen (tag `freeze-v1`).
+> Dense results on Q-HUMAN and the paper are still being completed.
+
+## What this project does
+
+We compare **lexical (BM25)**, **dense** and **hybrid** retrieval for Azerbaijani on the
+[AZ-MIRAGE](https://github.com/LocalDoc-Azerbaijan/AZ-MIRAGE) benchmark, and study two
+Azerbaijani-specific problems:
+
+1. **Morphology**: does stemming (prefix truncation, suffix stripping) or character
+   n-gram indexing help?
+2. **Diacritics**: how much does each system lose when users type without
+   `ə ı ö ü ç ş ğ`?
+
+Only the **retrieval** part of RAG is evaluated (no generation).
+
+## Systems
+
+| Name | Description |
+|---|---|
+| L0 | BM25 on raw tokens |
+| L1_7 | BM25 + 7-character prefix truncation |
+| L2 | BM25 + rule-based suffix stripper |
+| L3_4 | BM25 on character 4-grams |
+| D1 | `intfloat/multilingual-e5-large` |
+| D2 | `BAAI/bge-m3` |
+| D3 | `LocalDoc/LocRet-small` (must be called with `prompt_name`) |
+| Hybrids | Reciprocal Rank Fusion (k=60) and dev-tuned weighted RRF |
+
+## Protocol
+
+- Chunks are deduplicated by `chunk_id` (27,570 unique chunks); relevance is judged at chunk level.
+- Queries are split by article (seed 42): **dev = 1,500**, **test = 5,873**.
+- All tuning (BM25 `k1`/`b`, fusion `k`/weight) was done on **dev only**.
+- The analysis plan (`analysis_plan.md`) and all test runs were frozen and committed
+  (tag `freeze-v1`) **before** the test split was evaluated.
+- Metrics: Recall@k, MRR@10 (primary), nDCG@10. Paired bootstrap (10,000 resamples) and
+  sign-flip randomization tests, Holm correction over the confirmatory family.
+- **Q-HUMAN**: 113 human-written questions (from 180 written by three annotators; the rest
+  could not be matched to the corpus), used as a small second evaluation set.
+
+## Main results (test split, MRR@10)
+
+| System | Original queries | No diacritics |
+|---|---|---|
+| L0 BM25 | 0.718 | 0.292 |
+| L1_7 | 0.724 | 0.350 |
+| L2 | 0.718 | 0.329 |
+| **L3_4 (char 4-grams)** | 0.733 | **0.537** |
+| D1 mE5-large | 0.521 | 0.357 |
+| D2 BGE-M3 | 0.534 | 0.382 |
+| D3 LocRet-small | 0.662 | 0.339 |
+| L0 + D3 weighted RRF | **0.752** | not run |
+
+Full table: `results/table_test.csv`. Confirmatory tests: `results/confirmatory_test.json`.
+
+Short summary of findings (details in the paper):
+- Dense retrieval beats BM25 only when lexical overlap is low; BM25 wins at medium and high overlap (H1).
+- Hybrid fusion of BM25 and LocRet-small gives the best results.
+- Stemming does not help BM25 (H2a); it hurts dense models (H2c).
+- Removing diacritics is very damaging for BM25 and dense models alike; character
+  4-gram BM25 is by far the most robust (H3).
+
+## Repository structure
+
+```
+src/                  all scripts (see the pipeline below)
+tests/                unit tests for normalisation and metrics
+qhuman/               Q-HUMAN sheets filled by the annotators
+results/runs/         saved rankings, one JSON per system and split
+results/*.json|csv    summaries, confirmatory tests, cost measurements
+analysis_plan.md      frozen analysis plan
+requirements.txt      Python dependencies
+```
+
+`data/` is **not** in the repository (see "Data" below).
+
+## Setup
+
+Developed on Ubuntu with Python 3.14 in a virtual environment.
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+Dense models need a GPU for reasonable speed; we ran them on a Google Colab T4
+(`pip install sentence-transformers`). BM25 experiments run on a laptop CPU.
+
+## Data
+
+The benchmark is not redistributed here. Download `dataset.json` and `doc_pool.json` from
+<https://github.com/LocalDoc-Azerbaijan/AZ-MIRAGE> and put them into `data/`.
+The questions come from
+[LDQuAd_v2](https://huggingface.co/datasets/LocalDoc/LDQuAd_v2) (license CC BY-NC); please
+respect the upstream licenses.
+
+## Reproducing the pipeline
+
+```bash
+# 1. Build corpus, queries, qrels and the dev/test split, then lexical overlap
+python src/prepare_corpus.py
+python src/compute_overlap.py
+
+# 2. BM25 variants (dev: grid search over k1, b; test: frozen parameters)
+python src/run_bm25.py
+python src/run_bm25.py --split test --variants L0   --fixed 0.9 0.5
+python src/run_bm25.py --split test --variants L1_7 --fixed 0.9 0.75
+python src/run_bm25.py --split test --variants L2   --fixed 0.9 0.9
+python src/run_bm25.py --split test --variants L3_4 --fixed 0.9 0.9
+
+# 3. Dense models (run on a GPU, e.g. Colab); saves dev and test runs
+python src/run_dense.py --variant D3
+python src/run_dense.py --variant D2
+python src/run_dense.py --variant D1
+
+# 4. Fusion
+python src/fuse_runs.py --runs L0 D3 --name L0_D3_rrf --split dev
+python src/tune_fusion.py --a L0 --b D3 --name L0_D3_wrrf
+
+# 5. Robustness variants
+python src/run_bm25.py --strip_diacritics ...        # queries without diacritics
+python src/run_dense.py --variant D3 --strip_diacritics
+python src/run_dense.py --variant D3 --stem           # stemmed corpus and queries
+
+# 6. Evaluation
+python src/confirmatory.py --split test               # confirmatory tests with Holm correction
+python src/results_table.py                           # full test table
+python src/error_analysis.py                          # qualitative error analysis (dev)
+python src/error_stats.py                             # error statistics (dev)
+
+# 7. Q-HUMAN and cost measurements
+python src/build_qhuman.py
+python src/run_qhuman_bm25.py
+python src/measure_cost_bm25.py --variant L0
+python src/measure_cost_dense.py                      # on a GPU machine
+```
+
+Unit tests: `python -m pytest tests/` (if `pytest` is installed).
+
+## Notes and limitations
+
+- Test runs were produced once with frozen settings; `analysis_plan.md` separates
+  confirmatory from exploratory analyses.
+- AZ-MIRAGE is lexically biased (mean query-chunk overlap 0.725; Q-HUMAN: 0.574) and
+  contains LLM-rewritten decoy passages. About 71% of top-1 errors on dev are decoys.
+- LocRet-small may have seen LDQuAd_v2-derived data during training (leakage risk, unchecked).
+- Wikipedia text only, one script, rule-based stemmer, retrieval only.
+- Q-HUMAN is small (n=113) and its relevance labels are derived automatically from the
+  annotators' evidence sentences, so only large differences should be trusted.
+
+## License
+
+Not decided yet. The benchmark data is under its upstream licenses (see above).
