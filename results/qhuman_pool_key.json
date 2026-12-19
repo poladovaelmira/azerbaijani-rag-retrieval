@@ -1,0 +1,862 @@
+{
+ "qh_A1-006": {
+  "56a6640b1ab2": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "b140d7ccc41c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "cd751f61b760": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "124b2ab3f8fe": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_008848": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "ee23b67101a7": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "13ff57741e2f": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "a09be4b063b0": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "22148baac751": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-009": {
+  "df9696a76048": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "dffd2cc298b8": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "146215948d0e": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "9b8285aaaa52": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "2a549da22a8e": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "05da798d4aa6": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "cc78cc1c2271": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "136e067a432b": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-017": {
+  "999bceda85ac": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_100200": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "00849bbf1510": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "86025cf7c8e1": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "741d09a34e6c": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "aa2f36a31582": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "e9b1f23b2a18": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "d27bd22bf261": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "7aaddcceac38": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-019": {
+  "decoy_qa_178377": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_178339": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "7310563ab597": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "c0b69d48ff03": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-020": {
+  "decoy_qa_122306": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "b9374391819e": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "ad451b674d38": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_122312": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "93a14e8c9bdd": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "09a62cfaa3db": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-028": {
+  "881effd58dfd": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_196590": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_264472": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "eb1d4db575b3": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "14652f773cfc": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-037": {
+  "cab37791768e": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "cf48c1ea1828": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "c29366775296": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "11c3d87aaab2": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "f514b35cbf28": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "d6786b759319": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_185228": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A1-039": {
+  "dde6a56c2d71": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "9695bf2ebeb8": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_251823": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_134567": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "d417023f4d8e": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "a3e594923874": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "28a296f637af": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-042": {
+  "3226701691ad": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "b54b763b7350": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "3c0215cfbff9": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_024604": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "1adcc1874a0d": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "83adeaf04e93": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "9c0bcb0b6929": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "52f2f1bdaff3": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-043": {
+  "707ab92b2481": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "decoy_qa_143291": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "c547385a07e8": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "decoy_qa_063215": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_063214": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A1-046": {
+  "7afadc3471a3": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_011831": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "bbda5ee65938": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "6f50b33f5e95": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "932f8cfb7727": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "bea7b69d185d": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4daacb05ed01": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4e56dd6325e1": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "3b69064ac083": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A1-054": {
+  "decoy_qa_137051": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_137061": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "08b502359391": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "decoy_qa_137052": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "161d04c21047": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A2-022": {
+  "6ca1d46f3030": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "eb4d20b2fac5": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4daacb05ed01": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "cff0342edf58": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "7a001debfce0": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_144122": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "18a98e275e4c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "8cec5105daf4": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "af7c44c267b6": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "b30d2d67c956": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "26e9280ecc6b": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A2-023": {
+  "0be4f9b54506": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "517a5764da3c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4ca64b7254ad": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "ab0248f76125": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_094686": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "5fe729c04cbc": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_096121": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "bbbde0ba8fdd": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A2-038": {
+  "3a5dd9514add": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "f6acd6122f6a": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "d4f0dd5f36c1": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "dd2ffa38f863": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_198713": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A2-046": {
+  "decoy_qa_153466": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "5922c48fce1e": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "ceadcc5f7165": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "6e3673381d0d": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "22c7824e72d5": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A2-050": {
+  "dc5f0d2cda6c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "90ecd9b9432d": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "84664657e145": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "2ed8edb759a2": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "5bf5e89f8115": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "b33cee9a0a5c": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "c02a28bfed9b": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A2-056": {
+  "2cf410468aa7": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "17983b2b6394": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "65fb4cf5ee3c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "fab9b0cf88b6": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "df9696a76048": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "b303ecf47a6b": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A2-060": {
+  "cc515229c0d5": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "681d2bd93840": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_019779": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_100199": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "2123dff2a311": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "d42681dad20e": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "b5ee51d336ec": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_124607": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_268456": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A3-008": {
+  "decoy_qa_176302": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "35759666e1d2": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "ffe51773b1b8": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A3-013": {
+  "decoy_qa_242622": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_242637": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "2119a913ea4c": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "dee9fb4f62e0": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "2febc2da17be": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_242614": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A3-018": {
+  "4a7521913b63": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "2e6fea96d5c7": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "c6e7bff8ad28": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "8a35169777e5": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "e9d9ee65c214": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_157722": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_091196": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A3-031": {
+  "e556695be3dd": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_290361": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "349e19745167": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "fb761ca594ac": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "decoy_qa_262158": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A3-032": {
+  "d439405462e1": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "b6d3f2c9b624": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "1be0ede278b2": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4fc23dd6419f": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "8a13b652fb16": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4dd5eb820a48": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A3-039": {
+  "6ee189f82a15": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "fff4875986fa": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "392cca564952": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "eeac1ba772a3": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "a7780233f563": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "3219b300c23d": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "93b5847537fe": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A3-040": {
+  "f7c86ad46d78": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "3e5303a9a3b9": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "b67a6f12411e": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "d2c16a82f988": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_047356": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_169294": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ },
+ "qh_A3-048": {
+  "aa3f7628197c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_281365": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_281385": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "ade3a6649a31": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A3-050": {
+  "ab76d6ee4ce4": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_248094": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "decoy_qa_248091": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  },
+  "0c1eb7684907": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  }
+ },
+ "qh_A3-054": {
+  "4e781bd7c906": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "31a3420d5749": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "8b713d19ae67": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "e4c78753f3d4": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4250d5f4e78b": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "1c9282d01786": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "4493ae217a85": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "d0dfe959c317": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "fc2aa2a0efca": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "d9aacf71df47": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  }
+ },
+ "qh_A3-058": {
+  "2577a741661a": {
+   "auto_relevant": 1,
+   "is_decoy": 0
+  },
+  "9b88f51774a5": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "99480f094954": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "ab545601ec04": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "60fb94701d0c": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "1b7730d415d1": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "7330ee1816cb": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "b6659f25b676": {
+   "auto_relevant": 0,
+   "is_decoy": 0
+  },
+  "decoy_qa_291103": {
+   "auto_relevant": 0,
+   "is_decoy": 1
+  }
+ }
+}
