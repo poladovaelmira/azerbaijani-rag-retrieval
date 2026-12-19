@@ -6,3 +6,4 @@ project.zip
 data/
 colab_pack.zip
 *.zip
+results/scores/
