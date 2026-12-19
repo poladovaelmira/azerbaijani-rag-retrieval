@@ -156,6 +156,10 @@ python src/eval_qhuman.py                    # table of all systems and hybrids
 python src/qhuman_decoy_check.py             # decoy analysis of top-1 errors
 python src/make_pool_sheet.py                # blind pooled sheet for a second annotator
 python src/eval_pool.py                      # kappa and pooled re-evaluation (needs the labeled sheet)
+python src/make_round2_titles.py             # Q-HUMAN round 2: new titles and reading files
+python src/eval_qhuman_rounds.py             # Q-HUMAN results per round
+python src/qhuman_overlap_rounds.py          # question-passage overlap per round
+python src/decoy_removal_test.py test dev    # AZ-MIRAGE metrics with decoys deleted from rankings
 python src/measure_cost_bm25.py --variant L0
 python src/measure_cost_dense.py             # GPU machine
 ```
@@ -172,8 +176,8 @@ Unit tests: `python -m pytest tests/` (if `pytest` is installed).
 
 - **Convex score fusion** (exploratory, alpha chosen on dev): L0 + LocRet reaches
   MRR@10 0.767 on the test split, above weighted RRF (0.752) and RRF (0.747).
-- **Q-HUMAN** (113 human-written questions): all three dense models beat every BM25
-  variant (MRR@10 0.86-0.88 against 0.70-0.78); `results/table_qhuman.csv`.
+- **Q-HUMAN** (201 human-written questions, two rounds): all three dense models beat every BM25
+  variant (MRR@10 0.81-0.84 against 0.67-0.74); `results/table_qhuman.csv`.
 - **Pooled check** (30 questions, 200 judgments by a second annotator): Cohen's kappa
   0.71 against the automatic labels; the automatic labels under-score dense models.
   Sheet: `qhuman/pool_sheet_labeled.csv`.
@@ -183,8 +187,8 @@ Unit tests: `python -m pytest tests/` (if `pytest` is installed).
 
 - **Convex score fusion** (exploratory, alpha chosen on dev): L0 + LocRet reaches
   MRR@10 0.767 on the test split, above weighted RRF (0.752) and RRF (0.747).
-- **Q-HUMAN** (113 human-written questions): all three dense models beat every BM25
-  variant (MRR@10 0.86-0.88 against 0.70-0.78); `results/table_qhuman.csv`.
+- **Q-HUMAN** (201 human-written questions, two rounds): all three dense models beat every BM25
+  variant (MRR@10 0.81-0.84 against 0.67-0.74); `results/table_qhuman.csv`.
 - **Pooled check** (30 questions, 200 judgments by a second annotator): Cohen's kappa
   0.71 against the automatic labels; the automatic labels under-score dense models.
   Sheet: `qhuman/pool_sheet_labeled.csv`.
@@ -204,3 +208,6 @@ Unit tests: `python -m pytest tests/` (if `pytest` is installed).
 ## License
 
 Not decided yet. The benchmark data is under its upstream licenses (see above).
+## Licence and attribution
+The repository holds short excerpts of Wikipedia text (CC BY-SA 4.0) taken from the AZ-MIRAGE corpus
+(`qhuman/pool_sheet_labeled.csv` and the git history). The benchmark itself is not redistributed.
