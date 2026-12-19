@@ -102,43 +102,54 @@ respect the upstream licenses.
 
 ## Reproducing the pipeline
 
+Get the data first (see "Data" above); `data/` is not in the repository.
+Dense models need a GPU (e.g. Colab T4); everything else runs on a laptop CPU.
+
 ```bash
-# 1. Build corpus, queries, qrels and the dev/test split, then lexical overlap
+# 1. Build corpus, queries, qrels, dev/test split and lexical overlap (no arguments)
 python src/prepare_corpus.py
 python src/compute_overlap.py
 
-# 2. BM25 variants (dev: grid search over k1, b; test: frozen parameters)
+# 2. BM25 variants: dev grid search over k1, b (all variants), then frozen test runs
 python src/run_bm25.py
 python src/run_bm25.py --split test --variants L0   --fixed 0.9 0.5
 python src/run_bm25.py --split test --variants L1_7 --fixed 0.9 0.75
 python src/run_bm25.py --split test --variants L2   --fixed 0.9 0.9
 python src/run_bm25.py --split test --variants L3_4 --fixed 0.9 0.9
 
-# 3. Dense models (run on a GPU, e.g. Colab); saves dev and test runs
+# 3. Dense models (GPU); saves dev and test runs and caches corpus embeddings
 python src/run_dense.py --variant D3
 python src/run_dense.py --variant D2
 python src/run_dense.py --variant D1
 
-# 4. Fusion
+# 4. Fusion (standard RRF, then weighted RRF tuned on dev)
 python src/fuse_runs.py --runs L0 D3 --name L0_D3_rrf --split dev
+python src/fuse_runs.py --runs L0 D3 --name L0_D3_rrf --split test
 python src/tune_fusion.py --a L0 --b D3 --name L0_D3_wrrf
 
-# 5. Robustness variants
-python src/run_bm25.py --strip_diacritics ...        # queries without diacritics
-python src/run_dense.py --variant D3 --strip_diacritics
-python src/run_dense.py --variant D3 --stem           # stemmed corpus and queries
+# 5. Robustness variants: queries without diacritics, stemmed input
+python src/run_bm25.py --strip_diacritics
+python src/run_bm25.py --split test --strip_diacritics --variants L0   --fixed 0.9 0.5
+python src/run_bm25.py --split test --strip_diacritics --variants L1_7 --fixed 0.9 0.75
+python src/run_bm25.py --split test --strip_diacritics --variants L2   --fixed 0.9 0.9
+python src/run_bm25.py --split test --strip_diacritics --variants L3_4 --fixed 0.9 0.9
+python src/run_dense.py --variant D3 --strip_diacritics   # also D1, D2
+python src/run_dense.py --variant D3 --stem               # also D2
 
-# 6. Evaluation
-python src/confirmatory.py --split test               # confirmatory tests with Holm correction
-python src/results_table.py                           # full test table
-python src/error_analysis.py                          # qualitative error analysis (dev)
-python src/error_stats.py                             # error statistics (dev)
+# 6. Evaluation (confirmatory.py needs the git tag freeze-v1)
+python src/confirmatory.py --split test      # 9 confirmatory tests, Holm correction
+python src/results_table.py                  # full test table
+python src/error_analysis.py                 # qualitative error analysis (dev)
+python src/error_stats.py                    # error statistics (dev)
 
-# 7. Q-HUMAN and cost measurements
+# 7. Q-HUMAN (human-written questions) and cost measurements
 python src/build_qhuman.py
 python src/run_qhuman_bm25.py
+python src/run_qhuman_dense.py --variant D3  # GPU; also D2, D1
+python src/eval_qhuman.py                    # table of all systems and hybrids
+python src/qhuman_decoy_check.py             # decoy analysis of top-1 errors
 python src/measure_cost_bm25.py --variant L0
-python src/measure_cost_dense.py                      # on a GPU machine
+python src/measure_cost_dense.py             # GPU machine
 ```
 
 Unit tests: `python -m pytest tests/` (if `pytest` is installed).
