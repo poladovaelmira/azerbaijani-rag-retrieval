@@ -179,6 +179,17 @@ Unit tests: `python -m pytest tests/` (if `pytest` is installed).
   Sheet: `qhuman/pool_sheet_labeled.csv`.
 - `results/table_extra_test.csv`: Recall@5 and MRR@10 by question length (test split).
 
+## Additional analyses and results
+
+- **Convex score fusion** (exploratory, alpha chosen on dev): L0 + LocRet reaches
+  MRR@10 0.767 on the test split, above weighted RRF (0.752) and RRF (0.747).
+- **Q-HUMAN** (113 human-written questions): all three dense models beat every BM25
+  variant (MRR@10 0.86-0.88 against 0.70-0.78); `results/table_qhuman.csv`.
+- **Pooled check** (30 questions, 200 judgments by a second annotator): Cohen's kappa
+  0.71 against the automatic labels; the automatic labels under-score dense models.
+  Sheet: `qhuman/pool_sheet_labeled.csv`.
+- `results/table_extra_test.csv`: Recall@5 and MRR@10 by question length (test split).
+
 ## Notes and limitations
 
 - Test runs were produced once with frozen settings; `analysis_plan.md` separates
