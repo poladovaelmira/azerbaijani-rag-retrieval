@@ -116,16 +116,21 @@ python src/run_bm25.py --split test --variants L0   --fixed 0.9 0.5
 python src/run_bm25.py --split test --variants L1_7 --fixed 0.9 0.75
 python src/run_bm25.py --split test --variants L2   --fixed 0.9 0.9
 python src/run_bm25.py --split test --variants L3_4 --fixed 0.9 0.9
+# character n-gram size n was chosen on dev (k1=0.9, b=0.9): n=4 is best
+python src/run_bm25.py --split dev --variants L3_3 L3_4 L3_5 --fixed 0.9 0.9
 
 # 3. Dense models (GPU); saves dev and test runs and caches corpus embeddings
 python src/run_dense.py --variant D3
 python src/run_dense.py --variant D2
 python src/run_dense.py --variant D1
 
-# 4. Fusion (standard RRF, then weighted RRF tuned on dev)
+# 4. Fusion: standard RRF, weighted RRF (tuned on dev), convex score fusion
 python src/fuse_runs.py --runs L0 D3 --name L0_D3_rrf --split dev
 python src/fuse_runs.py --runs L0 D3 --name L0_D3_rrf --split test
 python src/tune_fusion.py --a L0 --b D3 --name L0_D3_wrrf
+python src/save_bm25_scores.py               # top-100 BM25 scores (L0, L3_4)
+python src/save_dense_scores.py              # top-100 LocRet scores (GPU)
+python src/convex_fusion.py                  # min-max convex fusion, alpha tuned on dev
 
 # 5. Robustness variants: queries without diacritics, stemmed input
 python src/run_bm25.py --strip_diacritics
@@ -139,20 +144,40 @@ python src/run_dense.py --variant D3 --stem               # also D2
 # 6. Evaluation (confirmatory.py needs the git tag freeze-v1)
 python src/confirmatory.py --split test      # 9 confirmatory tests, Holm correction
 python src/results_table.py                  # full test table
+python src/extra_metrics.py                  # Recall@5 and question-length strata
 python src/error_analysis.py                 # qualitative error analysis (dev)
 python src/error_stats.py                    # error statistics (dev)
 
-# 7. Q-HUMAN (human-written questions) and cost measurements
+# 7. Q-HUMAN (human-written questions), pooled check and cost measurements
 python src/build_qhuman.py
 python src/run_qhuman_bm25.py
 python src/run_qhuman_dense.py --variant D3  # GPU; also D2, D1
 python src/eval_qhuman.py                    # table of all systems and hybrids
 python src/qhuman_decoy_check.py             # decoy analysis of top-1 errors
+python src/make_pool_sheet.py                # blind pooled sheet for a second annotator
+python src/eval_pool.py                      # kappa and pooled re-evaluation (needs the labeled sheet)
 python src/measure_cost_bm25.py --variant L0
 python src/measure_cost_dense.py             # GPU machine
 ```
 
+Diagnostic scripts used for the dataset checks and the analyses in the paper
+(duplicate rows, decoys, the decoy threshold, the morphology gap, complementarity,
+example cases, row-level scoring): `inspect_dups.py`, `inspect_decoys.py`,
+`check_threshold.py`, `check_az_mirage.py`, `gap_analysis.py`, `complementarity.py`,
+`diff_cases.py`, `run_bm25_rowlevel.py`. See the docstring at the top of each file.
+
 Unit tests: `python -m pytest tests/` (if `pytest` is installed).
+
+## Additional analyses and results
+
+- **Convex score fusion** (exploratory, alpha chosen on dev): L0 + LocRet reaches
+  MRR@10 0.767 on the test split, above weighted RRF (0.752) and RRF (0.747).
+- **Q-HUMAN** (113 human-written questions): all three dense models beat every BM25
+  variant (MRR@10 0.86-0.88 against 0.70-0.78); `results/table_qhuman.csv`.
+- **Pooled check** (30 questions, 200 judgments by a second annotator): Cohen's kappa
+  0.71 against the automatic labels; the automatic labels under-score dense models.
+  Sheet: `qhuman/pool_sheet_labeled.csv`.
+- `results/table_extra_test.csv`: Recall@5 and MRR@10 by question length (test split).
 
 ## Notes and limitations
 
