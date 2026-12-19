@@ -2,8 +2,8 @@
 
 Master's research project (UFAZ). Authors: Elmira Poladova, Roza Huseynzada. Supervisor: Yusif Ibrahimov.
 
-> **Status: draft.** The retrieval experiments are finished and frozen (tag `freeze-v1`).
-> Dense results on Q-HUMAN and the paper are still being completed.
+> **Status: final submission.** The retrieval experiments are finished and frozen (tag `freeze-v1`);
+> the paper (LaTeX source and PDF) is in `paper/`.
 
 ## What this project does
 
@@ -40,8 +40,8 @@ Only the **retrieval** part of RAG is evaluated (no generation).
   (tag `freeze-v1`) **before** the test split was evaluated.
 - Metrics: Recall@k, MRR@10 (primary), nDCG@10. Paired bootstrap (10,000 resamples) and
   sign-flip randomization tests, Holm correction over the confirmatory family.
-- **Q-HUMAN**: 113 human-written questions (from 180 written by three annotators; the rest
-  could not be matched to the corpus), used as a small second evaluation set.
+- **Q-HUMAN**: 201 human-written questions from two rounds (round 1: 113 of 180 questions matched
+  the corpus; round 2: 88 of 88), used as a small second evaluation set.
 
 ## Main results (test split, MRR@10)
 
@@ -182,32 +182,23 @@ Unit tests: `python -m pytest tests/` (if `pytest` is installed).
   0.71 against the automatic labels; the automatic labels under-score dense models.
   Sheet: `qhuman/pool_sheet_labeled.csv`.
 - `results/table_extra_test.csv`: Recall@5 and MRR@10 by question length (test split).
-
-## Additional analyses and results
-
-- **Convex score fusion** (exploratory, alpha chosen on dev): L0 + LocRet reaches
-  MRR@10 0.767 on the test split, above weighted RRF (0.752) and RRF (0.747).
-- **Q-HUMAN** (201 human-written questions, two rounds): all three dense models beat every BM25
-  variant (MRR@10 0.81-0.84 against 0.67-0.74); `results/table_qhuman.csv`.
-- **Pooled check** (30 questions, 200 judgments by a second annotator): Cohen's kappa
-  0.71 against the automatic labels; the automatic labels under-score dense models.
-  Sheet: `qhuman/pool_sheet_labeled.csv`.
-- `results/table_extra_test.csv`: Recall@5 and MRR@10 by question length (test split).
+- `paper/`: LaTeX source and PDF of the paper (compile with XeLaTeX, twice).
 
 ## Notes and limitations
 
 - Test runs were produced once with frozen settings; `analysis_plan.md` separates
   confirmatory from exploratory analyses.
-- AZ-MIRAGE is lexically biased (mean query-chunk overlap 0.725; Q-HUMAN: 0.574) and
+- AZ-MIRAGE is lexically biased (mean query-chunk overlap 0.725; Q-HUMAN: 0.551) and
   contains LLM-rewritten decoy passages. About 71% of top-1 errors on dev are decoys.
 - LocRet-small may have seen LDQuAd_v2-derived data during training (leakage risk, unchecked).
 - Wikipedia text only, one script, rule-based stemmer, retrieval only.
-- Q-HUMAN is small (n=113) and its relevance labels are derived automatically from the
+- Q-HUMAN is small (n=201) and its relevance labels are derived automatically from the
   annotators' evidence sentences, so only large differences should be trusted.
 
 ## License
 
 Not decided yet. The benchmark data is under its upstream licenses (see above).
+
 ## Licence and attribution
 The repository holds short excerpts of Wikipedia text (CC BY-SA 4.0) taken from the AZ-MIRAGE corpus
 (`qhuman/pool_sheet_labeled.csv` and the git history). The benchmark itself is not redistributed.
