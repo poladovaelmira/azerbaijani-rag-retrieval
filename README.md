@@ -194,6 +194,7 @@ Unit tests: `python tests/test_metrics.py && python tests/test_normalize.py` (pl
 - Wikipedia text only, one script, rule-based stemmer, retrieval only.
 - Q-HUMAN is small (n=201) and its relevance labels are derived automatically from the
   annotators' evidence sentences, so only large differences should be trusted.
+- Re-running BM25 can change the order of chunks with equal scores, so regenerated rankings may differ from the saved runs in `results/runs/` by about 0.001 MRR@10; the saved runs are the reference for the paper.
 
 ## License
 
