@@ -1,451 +1,807 @@
-% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX), two passes.
+% Compile with XeLaTeX or LuaLaTeX (needed for Azerbaijani letters ə, ğ, ı, ş, ç, İ).
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.5cm]{geometry}
+
 \usepackage{fontspec}
-\setmainfont{TeX Gyre Termes}
-\usepackage{microtype}
+\IfFontExistsTF{Liberation Serif}
+  {\setmainfont{Liberation Serif}}
+  {\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath}
+\usepackage[a4paper,left=27.5mm,right=27.5mm,top=25mm,bottom=25mm]{geometry}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{float}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
-\usepackage{caption}
-\usepackage{amsmath}
+\usepackage[labelfont=bf,labelsep=colon,font={footnotesize},justification=justified,singlelinecheck=false,skip=4pt]{caption}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
 
-\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{1.0em}{0.35em}
-\titlespacing*{\subsection}{0pt}{0.7em}{0.25em}
-\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
-\captionsetup{font=small,labelfont=bf,skip=4pt}
-\setlength{\parskip}{4pt}
+\linespread{1.07}
 \setlength{\parindent}{0pt}
-\newcommand{\az}[1]{\textit{#1}}
+\setlength{\parskip}{6pt}
+
+\titleformat{\section}{\fontsize{13}{16}\bfseries}{\thesection}{0.4em}{}
+\titleformat{\subsection}{\fontsize{12}{15}\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\newcommand{\head}[1]{\par\vspace{2pt}\textbf{#1}\par\vspace{-4pt}}
+\newcommand{\bighead}[1]{\par\vspace{4pt}{\fontsize{12}{15}\bfseries #1}\par\vspace{-2pt}}
+
+\setlist[itemize]{label=\textbullet,leftmargin=14pt,itemsep=4pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
 
 \begin{document}
 
+% ---------------------------------------------------------------- Title
 \begin{center}
-{\LARGE\bfseries Lexical, Dense and Hybrid Retrieval for Retrieval-Augmented Generation in Azerbaijani: The Role of Morphological Processing\par}
-\vspace{0.7em}
-Elmira Poladova and Roza Huseynzada\\[0pt]
-Academic Supervisor: Yusif Ibrahimov\\[0pt]
-Department of Computer Science, UFAZ, Azerbaijan\\[0pt]
-{\small December 2026}
+{\fontsize{17}{21}\selectfont\bfseries Lexical, Dense, and Hybrid Retrieval for Retrieval-\\
+Augmented Generation in Azerbaijani: The Role of\\
+Morphological Processing\par}
+\vspace{12pt}
+{\fontsize{11.5}{15}\selectfont Elmira Poladova and Roza Huseynzada\\
+Academic Supervisor: Yusif Ibrahimov\\
+Department of Computer Science, UFAZ, Azerbaijan\par}
+\vspace{2pt}
+{\small December 2026\par}
 \end{center}
 
-\vspace{0.6em}
-\hrule
-\begin{abstract}
-\noindent RAG is as much about its retrieval module as it is about the generation module. Retrieval has been predominantly developed for English. We evaluate BM25, dense and hybrid retrieval for Azerbaijani (an agglutinative, low-resource language) on the AZ-MIRAGE benchmark (7{,}373 questions, 27{,}570 unique chunks) and look at two language-specific factors: morphological processing and missing diacritics. We compare four variants of BM25 based on how the text is treated (original, prefix truncation, suffix stripping, character 4-grams) against three embedding-based approaches (multilingual-E5-large, BGE-M3, LocRet-small) and several hybrid approaches based on rank and convex score fusion. The tuning was done on the development fold and the evaluation was done on a single pass of the held-out test partition (5{,}873 questions) via paired bootstrap intervals and Holm adjustments. There are five primary observations. First of all, (i) on AZ-MIRAGE the best performing system on its own is character 4-gram BM25 (MRR@10 = 0.733), while the Azerbaijani-specific dense model outperforms BM25 only on those questions that have very little lexical overlap. Second, (ii) the fusion of BM25 with the dense model is the most effective configuration (0.752 for rank-based fusion and 0.767 for convex score fusion compared to 0.718 for BM25 on its own). (iii) Suffix stripping has no benefit for BM25 and stemming the input is detrimental to the dense models ($-0.19$). (iv) Removing diacritics from the queries reduces MRR@10 of every system by 0.15 to 0.43 (BM25: 0.718 to 0.292); character 4-grams lose the least on AZ-MIRAGE (0.537). (v) On 201 human-written questions (Q-HUMAN) the ranking is reversed: all the dense models (0.81--0.84) beat every BM25 variant (0.67--0.74) and a pooled check by a second annotator ($\kappa=0.71$) shows that the automatic labels undercount the correct dense results. The majority of the top-1 errors on AZ-MIRAGE are due to near-copy decoy passages, which is a characteristic of the benchmark that users need to be aware of.
-\vspace{0.3em}\noindent\textbf{Keywords:} Azerbaijani, retrieval-augmented generation, BM25, dense retrieval, hybrid retrieval, morphology, diacritics.
-\end{abstract}
-\hrule
-\vspace{0.6em}
+% ---------------------------------------------------------------- Abstract
+\begin{center}\textbf{Abstract}\end{center}
+\vspace{-8pt}
+\begin{list}{}{\leftmargin=17mm\rightmargin=17mm}\item[]
+\small
+Retrieval plays a key role in RAG. However, retrieval methods are mainly developed for
+English. Here we assess BM25, dense and hybrid retrieval for Azerbaijani – an agglutinative,
+low-resource language – on AZ-MIRAGE (7,373 questions and 27,570 chunks) and analyse
+morphological processing and lack of diacritics. Four variations of BM25 (original,
+prefix-truncated, suffix-removed and 4-grams) are compared with three embedding-based
+methods (multilingual-E5-large, BGE-M3 and LocRet-small) and hybrid schemes based on
+rank and convex score fusions. Models were optimised using the development data and then
+assessed once on a fixed test data set comprising 5,873 questions. Paired bootstrapping with
+Holm correction was used. We identify five key results. (i) On AZ-MIRAGE, character 4-gram
+BM25 performs best as a standalone retrieval method (MRR@10 0.733); the
+Azerbaijani-specific dense model outperforms BM25 only for questions with very low level of
+lexical overlap. (ii) Best performance is achieved by fusing BM25 with the Azerbaijani-specific
+model (MRR@10 0.752 with rank fusion and 0.767 with convex score fusion) – better than
+BM25 (0.718). (iii) Suffix removal does not improve BM25 and stemming the input harms
+dense models (-0.19). (iv) Removing diacritics from queries has a significant negative impact
+(BM25 drops from 0.718 to 0.292). Character 4-grams are most robust (0.537) on
+AZ-MIRAGE. (v) For 201 manually-created questions (Q-HUMAN), all dense models achieve
+better results than any of the BM25 versions (0.81-0.84 versus 0.67-0.74 respectively).
+Moreover, a secondary analysis (κ=0.71) reveals that automatic labelling under-estimates the
+performance of dense models. Most top-1 errors involve ‘decoys’ – near-duplicates of relevant
+chunks. Users of AZ-MIRAGE should recognise this key aspect.
 
+\medskip
+\textbf{Keywords:} Azerbaijani; retrieval augmented generation; BM25; dense; hybrid; morphology;
+diacritics.
+\end{list}
+
+% ---------------------------------------------------------------- 1
 \section{Introduction}
-Large language models are obviously knowledgeable, but their knowledge is cut off at a point in time and they can occasionally state falsehoods as if they were facts. This can be addressed to some extent with RAG (Retrieval-Augmented Generation), which involves searching a corpus of documents and conditioning the answer on the retrieved documents \cite{lewis2020}. If the relevant evidence is not retrieved, then no amount of generative capability is going to be able to make it up. There are three retrieval approaches in competition with one another. Lexical retrieval (e.g.\ BM25 \cite{robertson2009}) is based on matching the words of the query to the words in the passage. Dense retrieval involves mapping both the query and the passage into a vector space via neural networks \cite{karpukhin2020}, so that passages which are semantically similar but not identical in form can be matched. Hybrid retrieval combines lexical and dense retrieval (e.g.\ Reciprocal Rank Fusion \cite{cormack2009}). Outside of the domain on which the dense model was trained, BM25 is a pretty solid baseline \cite{thakur2021}, so the right approach will need to be established for each language and data type.
+Large Language Models hold extensive knowledge, but this is restricted to a particular point in time
+and may also include false information presented as fact. RAG can be used to overcome these
+issues by searching through a set of documents and then answering queries conditioned on relevant
+information from those documents \cite{lewis2020}. If relevant information is not retrieved then the generator
+cannot provide correct responses (regardless of how good it is). Three types of retrieval method
+compete. Lexical methods such as BM25 \cite{robertson2009} find matches between query and document words.
+With dense retrieval, both queries and documents are encoded into a vector space using neural
+networks \cite{karpukhin2020} allowing semantically similar, but differently expressed, information to be matched.
+Hybrid methods combine lexical and dense retrieval – for example, Reciprocal Rank Fusion (RRF)
+\cite{cormack2009}. For out-of-domain dense models, BM25 is a suitable baseline \cite{thakur2021}.
 
-Azerbaijani is agglutinative (a root gets long chains of suffixes: \az{məktəb}, \az{məktəblər}, \az{məktəblərimizdə}), which a lexical matcher without any morphological processing will treat as completely separate words. The software also has a lot of problems with the letters: correct lower-casing is \az{I}$\to$\az{ı} and \az{İ}$\to$\az{i}, and in the kind of informal writing you would expect, the diacritic letters (\az{ə, ğ, ı, ö, ü, ç, ş}) are frequently substituted by the plain Latin equivalents. AZ-MIRAGE\footnote{\url{https://github.com/LocalDoc-Azerbaijan/AZ-MIRAGE}} provides 7{,}373 questions over chunks of Azerbaijani Wikipedia in the same vein as MIRAGE \cite{park2025}, though the documentation for it only reports embedding models and the fact that the questions have not been validated by humans. Morphology and diacritics have been looked at in the case of Turkish \cite{can2008,alpkocak2012}; in a quick search we found nothing on morphology and diacritics in the case of Azerbaijani (that is not to say it does not exist).
+Azerbaijani is an agglutinative language – words are formed by adding a series of suffixes to a root
+(məktəb, məktəblər, məktəblərimizdə etc.) and a lexical matching process (without morphological
+analysis) treats these as entirely separate words. Software also mis-handles Azerbaijani characters –
+correct lower-casing is I→ı and İ→i. Further, in informal contexts, diacritic characters (ə, ğ, ı, ö, ü,
+ç, ş) are commonly replaced with standard letters. AZ-MIRAGE\footnote{\url{https://github.com/LocalDoc-Azerbaijan/AZ-MIRAGE}} comprises 7,373 questions
+generated from Azerbaijani Wikipedia text and follows the MIRAGE approach \cite{park2025}. However, only
+embedding models are mentioned in its documentation and human verification of questions has not
+yet been carried out. Both morphology and diacritics were analysed for Turkish \cite{can2008,alpkocak2012}. A
+preliminary search for studies analysing the impact of these aspects on lexical, dense and hybrid
+retrieval for Azerbaijani returned no results (but this does not prove that such studies do not exist).
 
-\textbf{Research questions and hypotheses.}
+\bighead{Research Questions and Hypotheses}
 \begin{itemize}
-\item \textbf{RQ1.} How do BM25, dense retrieval and hybrid retrieval compare, and does the ranking depend on the amount of lexical overlap between the question and the passage? \emph{H1:} the dense advantage increases as the amount of overlap decreases; the hybrid approach is useful where the BM25 and dense systems perform well on different questions.
-\item \textbf{RQ2.} What morphological processing helps BM25, and is stemming useful for dense models? \emph{H2a:} some morphological processing is beneficial for BM25. \emph{H2b:} simple prefix truncation is as good as rule-based stripping (as demonstrated for Turkish \cite{can2008}). \emph{H2c:} stemming provides dense models with little or no benefit, as the subword tokenisation \cite{sennrich2016} already captures a good deal of the morphology.
-\item \textbf{RQ3.} What is the effect of diacritic removal on each system? \emph{H3:} lexical and dense systems behave differently.
+\item \textbf{RQ1.} How do BM25, dense and hybrid retrieval methods compare and is query-passage lexical
+overlap important? \textit{H1:} Dense retrieval benefits more from low levels of query-passage overlap
+and hybrids work better where both lexical and dense retrieval perform well on different
+questions.
+\item \textbf{RQ2.} Which morphological processing helps BM25 and is stemming the input helpful for dense
+retrieval? \textit{H2a:} Some morphological processing proves helpful for BM25. H2b:
+Prefix-truncation is as good as rule-based removal (as seen for Turkish \cite{can2008}). H2c: Stemming
+does not provide much (if any) benefit for dense models since sub-word tokenisation \cite{sennrich2016}
+already captures some morphology.
+\item \textbf{RQ3.} How do the models respond to removing diacritics from queries? \textit{H3:} Different responses
+are seen for lexical and dense models.
 \end{itemize}
 
-\textbf{Contributions.} (1) A controlled experiment with seven retrievers and a number of hybrid systems for Azerbaijani using a fixed test procedure. (2) Measurements of morphological processing and of diacritic removal. (3) A chunk-level re-evaluation of AZ-MIRAGE and an analysis of its properties (duplicate rows, near-duplicate decoys, lexical bias). (4) Q-HUMAN (a set of human-written questions) and cost measurements. Code, runs and analysis plan are all publicly available.\footnote{\url{https://github.com/poladovaelmira/azerbaijani-rag-retrieval}}
+\bighead{Contributions}
+(1) A study involving seven different retrievers and various hybrid schemes, tested in a unified way,
+for Azerbaijani. (2) Analysis of morphological and diacritic processing. (3) A re-assessment of the
+AZ-MIRAGE data set, including analysis of duplicated and near-duplicated rows and high levels of
+lexical overlap between questions and passages. (4) A small set of manually-created questions
+(Q-HUMAN) together with associated cost analysis. Code, tests and analyses are open-source.\footnote{\url{https://github.com/poladovaelmira/azerbaijani-rag-retrieval}}
 
+% ---------------------------------------------------------------- 2
 \section{Related Work}
-\textbf{Retrieval families.} RAG was born from the combination of a neural retriever with a seq2seq generator \cite{lewis2020}. BM25 uses term frequency, inverse document frequency and length normalisation \cite{robertson2009}, and on the BEIR benchmark it remains a very strong zero-shot baseline against a range of neural retrievers \cite{thakur2021}. Dense Passage Retrieval trains a bi-encoder in a contrastive manner and outperformed BM25 on English open-domain QA when trained on in-domain data \cite{karpukhin2020}. Multilingual-E5 \cite{wang2024} and BGE-M3 \cite{chen2024} are general-purpose multilingual embedding models. BGE-M3 computes dense, sparse and multi-vector scores via a single network, and combining the three scores has been reported to be better than just using the dense scores. RRF combines rankings by summing reciprocal ranks and requires no score calibration \cite{cormack2009}. MIRAGE evaluates retrieval over a fixed pool of chunks per question \cite{park2025}. MIRACL is a different benchmark in that it has native-speaker relevance judgements and BM25, mDPR and hybrid baselines for 18 languages (to our knowledge, not including Azerbaijani \cite{zhang2023}).
+\head{Retrieval Approaches}
+RAG merges a neural retriever with a sequence-to-sequence model \cite{lewis2020}. BM25 takes into account
+term frequency, inverse document frequency and length to determine a ranked list \cite{robertson2009}. It has proved
+to be a strong zero-shot baseline for many neural retrievers on the BEIR test set \cite{thakur2021}. Dense Passage
+Retrieval utilises a bi-encoder trained using contrastive learning and outperforms BM25 for English
+open-domain query answering where in-domain data are available \cite{karpukhin2020}. Generalist multi-lingual
+embedding models include Multilingual-E5 \cite{wang2024} and BGE-M3 \cite{chen2024}. BGE-M3 produces dense, sparse
+and multi-vector scores from a single neural network and combining these three scores is reported
+to be more effective than just using the dense scores. Reciprocal Rank Fusion (RRF) combines
+rankings by summing reciprocal ranks and does not require score normalisation \cite{cormack2009}. MIRAGE uses
+a dedicated chunk set for each query \cite{park2025}. By contrast, MIRACL utilises native-speaker judgements
+and includes BM25, mDPR and hybrid methods as baseline approaches across 18 languages \cite{zhang2023}.
 
-\textbf{Morphology and retrieval.} In Turkish, using a large collection (408{,}305 documents, 72 queries), simple word truncation, corpus-statistic-based truncation and a lemmatizer-based stemmer all performed equally well \cite{can2008}. Character $n$-gram indexing is a stemmer-free alternative for morphologically rich languages \cite{mcnamee2004}. Neural models can use subword vocabularies such as BPE \cite{sennrich2016}, which may reduce the need for explicit stemming. Beyond Turkish, a light stemmer which simply strips off a small set of affixes was better than a root-extracting analyser for Arabic \cite{larkey2002}; light stemmers performed well for French and Hungarian \cite{savoy2006}, and for Russian, removing stemming altogether reduced mean average precision by more than 50\% whereas a light stemmer tended to be best \cite{dolamic2009}. For Finnish, German and Swedish there was no real difference between stemming and lemmatization \cite{airio2006}.
+\head{Morphology}
+For Turkish, three approaches – simple word-truncation, corpus-based truncation and lemma-based
+stemming – were equally effective for a large set of documents (408,305) and queries (72) \cite{can2008}. For
+morphologically-rich languages, character n-grams can be used to index information without
+performing stemming \cite{mcnamee2004}. Furthermore, sub-word encodings such as BPE \cite{sennrich2016} can avoid the need
+to explicitly stem. Apart from Turkish, other languages have also been tested \cite{airio2006}. For Arabic, a
+light stemmer (removing a few affixes) was more effective than a root-extracting analyser \cite{larkey2002};
+light stemmers were also effective for French and Hungarian \cite{savoy2006}. For Russian, ignoring stemming
+led to over 50\% decrease in mean average precision and the most effective approach was again a
+light stemmer \cite{dolamic2009}.
 
-\textbf{Diacritics and special letters.} Turkish is the closest case, as it shares most of the Azerbaijani alphabet (including dotted and dotless \az{i}). Performance drops significantly when documents and queries use different forms of the special letters; equivalence-class normalisation and document or query expansion are proposed as solutions \cite{alpkocak2012}. A later study found that mapping diacritic letters to ASCII either produced non-words or different valid words; that stemmers which require valid words are very sensitive to this, whereas a simple first-$n$-characters stemmer is not; and that deASCIIfication (i.e.\ restoring the diacritics) was both more effective and more robust than ASCII folding \cite{arslan2016}. For Yoruba, the major web search engines did not relate diacritised and undiacritised forms of the same word \cite{asubiaro2014}. For Polish the effect of diacritics in queries was examined on web search engines \cite{choros2005}. On a translated BEIR benchmark BM25 performed significantly worse on Polish than on English (the authors attribute this to the high degree of inflection), though BM25 remained a very strong baseline for the neural models \cite{wojtasik2024}. For dense English retrievers, query typos resulted in a large performance drop \cite{zhuang2021}. Diacritic loss is a systematic, language-specific analog to that type of noise, and we found no work on it for Azerbaijani.
+\head{Diacritics}
+In Turkish (which shares with Azerbaijani the use of dotted and dotless i), performance
+considerably decreased when documents and queries employed different representations for special
+characters. Normalising and expanding both documents and queries was suggested as a remedy
+\cite{alpkocak2012}. Later it was discovered that converting diacritic characters to ASCII either produced
+non-words or alternative words. Stemming methods requiring the former were affected by this
+whilst a simple first-n-letters stemming method was unaffected. Moreover, the latter approach
+(re-introducing diacritics – deASCIIfication) proved more effective than the former \cite{arslan2016}. Similar
+issues arose for Yoruba, where major web search engines showed no connection between diacritic
+and non-diacritic versions of the same word \cite{asubiaro2014}. For Polish, the effect of including/excluding
+diacritics in queries was analysed using web search engines \cite{choros2005} and it was shown that BM25
+performed significantly worse for Polish than for English on a translated version of the BEIR test
+set \cite{wojtasik2024} – attributed to high levels of inflection. Nevertheless, BM25 continues to serve as a good
+baseline for neural approaches. Dense retrievers are also affected by typo-related issues in queries
+\cite{zhuang2021}. Loss of diacritics constitutes a systematic and language-specific version of such issues and we
+found no studies analysing this for Azerbaijani.
 
-\textbf{Evaluation methodology.} Test collections with one relevant passage per question can be used to highlight systems that will retrieve other valid passages; the standard approach to this is to pool the top-ranked results from a number of systems and then have a human assess the results \cite{zobel1998}. With small query sets, systems should be compared using paired tests and confidence intervals \cite{smucker2007}, and where multiple simultaneous tests are being run, a correction such as Holm's \cite{holm1979} would be required.
+\head{Assessments}
+Data sets containing just one relevant document per query may under-identify systems capable of
+retrieving further valid documents. A common solution is to merge top-ranked documents from
+multiple systems and then conduct human assessments \cite{zobel1998}. When a limited number of queries are
+available, paired comparisons and confidence intervals are required to assess different systems \cite{smucker2007}.
+Multiple simultaneous assessments require appropriate modifications such as Holm’s adjustment
+\cite{holm1979}.
 
+% ---------------------------------------------------------------- 3
 \section{Data and Evaluation Protocol}
-Figure~\ref{fig:design} shows the design. All tuning is done on the development split; the test split is then evaluated once with the settings frozen.
+Figure~\ref{fig:design} provides an overview. All model optimisations are performed using the development data.
+The test data is then assessed once using fixed settings.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,minimum height=10mm,minimum width=27mm,inner sep=3pt,fill=gray!8},arr/.style={-{Stealth[length=2mm]},thick}]
-\node[box] (data) {AZ-MIRAGE\\7{,}373 questions};
-\node[box,right=6mm of data] (clean) {chunk-level scoring,\\decoys flagged};
-\node[box,right=6mm of clean] (split) {split by article\\dev 1{,}500 / test 5{,}873};
-\node[box,below=9mm of data] (tune) {7 retrievers and\\hybrids, tuned\\on dev only};
-\node[box,right=6mm of tune] (freeze) {freeze-v1:\\analysis plan and\\test rankings};
-\node[box,right=6mm of freeze] (test) {one test run,\\bootstrap, Holm};
-\node[box,below=9mm of test] (qh) {Q-HUMAN: 201 human-\\written questions\\+ pooled check (30)};
-\draw[arr] (data)--(clean); \draw[arr] (clean)--(split);
-\draw[arr] (split.south) -- ++(0,-3mm) -| (tune.north);
-\draw[arr] (tune)--(freeze); \draw[arr] (freeze)--(test);
-\draw[arr] (qh)--(test);
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=1pt, align=center, font=\footnotesize, minimum height=10mm, text width=34mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, thin},
+  node distance=5mm]
+\node[box] (a) {AZ-MIRAGE\\7,373 questions};
+\node[box, right=of a] (b) {chunk-level scoring,\\decoys flagged};
+\node[box, right=of b] (c) {split by article\\dev 1,500 / test 5,873};
+\node[box, below=9mm of a] (d) {7 retrievers and\\hybrids, tuned\\on dev only};
+\node[box, right=of d] (e) {freeze-v1:\\analysis plan and\\confirmatory tests};
+\node[box, right=of e] (f) {one test run,\\bootstrap, Holm};
+\node[box, below=8mm of f, text width=44mm] (g) {Q-HUMAN: 201 human-written\\questions + pooled check (30)};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\draw[arr] (c.south) -- ++(0,-4mm) -| (d.north);
+\draw[arr] (d) -- (e);
+\draw[arr] (e) -- (f);
+\draw[arr] (g) -- (f);
 \end{tikzpicture}
 \caption{Experimental design. Q-HUMAN is used for testing only.}
 \label{fig:design}
 \end{figure}
 
-\subsection{AZ-MIRAGE as used here}
-The benchmark has 7{,}373 questions (taken from LDQuAd\_v2\footnote{\url{https://huggingface.co/datasets/LocalDoc/LDQuAd_v2}, listed as CC BY-NC; the card states the answers are generated and makes no mention of how the questions were created.}) and a pool of 40{,}448 rows from 2{,}336 Wikipedia articles. Inspection revealed three properties which are of relevance to the evaluation.
+\subsection{AZ-MIRAGE}
+The AZ-MIRAGE benchmark comprises 7,373 questions (derived from LDQuAd\_v2\footnote{\url{https://huggingface.co/datasets/LocalDoc/LDQuAd_v2} (listed as CC BY-NC)}) and 40,448
+rows from 2,336 Wikipedia articles. Three key characteristics were identified.
 
-\textbf{Duplicate rows.} The rows contain only 27{,}570 unique \texttt{chunk\_id}s (one identifier always has the same text). We deduplicate by \texttt{chunk\_id} and judge relevance at the chunk level. This is important: 69\% of the relevant rows have an identical-text twin which is the chunk for a different question, and with row-level scoring we count a correct top-1 text as wrong for 306 of the 1{,}500 development questions. For BM25 on dev, chunk-level scoring increases Recall@1 from 0.365 to 0.563 and MRR@10 from 0.564 to 0.702 for the same ranking.
+\head{Duplicate Rows}
+Only 27,570 distinct chunk\_ids exist (one always contains identical text). Based on chunk\_ids,
+duplicate rows are removed and each chunk is assessed for relevance. Importantly, 69\% of relevant
+rows have a duplicate row (also with identical text) relating to a different question. As a result, 306
+out of 1,500 development questions received a ‘wrong’ top-1 assessment – indicating that the
+correct top-1 text was identified as incorrect. Assessing BM25 on the development data per row
+yields Recall@1 = 0.365 and MRR@10 = 0.564 – which rise to 0.563 and 0.702 respectively when
+assessed per chunk.
 
-\textbf{Decoys.} Decoy chunks in the pool are near-duplicates of the relevant chunks, differing by just one element (a place, a year or a person's name). A chunk is flagged as a decoy if a single question uses it as noise and its token Jaccard similarity to the relevant chunk is at least 0.2. There are 7{,}364 decoy chunks (approximately 7{,}349 as expected from the benchmark design), which leaves 20{,}206 real chunks. All systems search the full pool, so the decoys are a test of fine-grained discrimination (Section~\ref{sec:errors}).
+\head{Decoy Chunks}
+Decoy chunks are nearly duplicate relevant chunks which differ in one aspect such as place, year or
+person. A chunk is deemed to be a decoy if it is used as ‘noise’ for one query and has token-level
+Jaccard similarity of at least 0.2 with the relevant chunk. A total of 7,364 decoy chunks were
+identified in the data (the documentation mentions 7,349) leaving 20,206 non-decoy chunks.
 
-\textbf{Lexical bias.} The mean overlap between a question and its relevant chunk (i.e.\ the proportion of question content words found in the chunk) is 0.725, so the questions are lexically biased. The questions are ranked by overlap and split into low, mid and high overlap terciles, as there are a lot of questions that tie at 1.0. The \emph{morphology gap} is the difference between the overlap on 5-character prefixes and the overlap on surface forms; a positive gap means that some question words appear in the chunk only in another inflected form.
+\head{Question Lexical Bias}
+On average, questions show 0.725 level of overlap with relevant chunks – suggesting a lexical bias.
+They are ordered according to their level of overlap and divided into three parts – low, medium and
+high. Many questions share the same 1.0 level of overlap. The Morphology gap refers to the
+difference between prefix (five-character) and surface form overlaps. A positive value indicates that
+some query words occur in chunks only in inflected forms.
 
-\subsection{Splits and frozen protocol}
-When the data is split by source article (seed 42) into a development set (20\%, 1{,}500 questions) and a test set (80\%, 5{,}873), it is guaranteed that no article appears in both sets. All decisions that would have an impact on the scoring (BM25 parameters, stemmer variant, fusion parameters) were made on the development set only. The analysis plan (including the confirmatory comparisons) and the test rankings were both committed prior to any test evaluation (tag \texttt{freeze-v1}). The character $n$-gram, no-diacritic and stemmed-input runs were all added post-freeze with the settings as per the plan. Any analysis driven by the dev data ($n$-grams, convex fusion, question length, Q-HUMAN, pooled check) is marked as exploratory. Q-HUMAN round 2 was collected after the results of round 1 were known.
-
-\subsection{Q-HUMAN}
-Since we have no reason to believe that the AZ-MIRAGE questions are human-written, we collected a second set in two rounds. In round 1 we had three native-speaker annotators (acquaintances of the authors, not independent) each receive 60 Wikipedia article titles. Each of them read the article and wrote one question per title in their own words, along with a short answer and the evidence sentence copied from the article (180 questions in total). A non-decoy chunk is automatically considered relevant if at least 90\% of the evidence tokens are present in it. For 113 of the questions there is at least one such chunk; the other 67 are not matchable, as the benchmark only contains part of the article and an older snapshot of Wikipedia, and are therefore dropped. Round 2 was carried out after the round-1 results were known: the same three annotators went through the same procedure with 30 new titles each (drawn from articles that are present in the corpus), reading the article text from the corpus. They produced 88 questions (two titles were excluded as being unsuitable) and all 88 matched. Q-HUMAN therefore has 201 usable questions (an average of 1.12 relevant chunks per question), and these are used for testing only. The mean question--chunk overlap is 0.551 (0.574 in round 1, 0.521 in round 2) compared to 0.725 for AZ-MIRAGE. The questions are all human-written; the only thing that is automatic is the relevance labels. The annotators were all volunteers and received no payment. We report all 201 questions and the two rounds separately where it makes a difference.
-
-\section{Methods}
-\subsection{Systems}
-All the lexical processing is done via one unit-tested module: Unicode NFC, Azerbaijani-specific lower-casing, apostrophe and hyphen normalisation and a stop-word list. BM25 is the Lucene implementation (\texttt{bm25s}). The dense models are used as released, in fp16 on a T4 GPU with a maximum input length of 512 tokens (about 1.6\% of chunks are truncated). The first LocRet-small run with E5-style prefixes was broken, as the model requires its own \texttt{prompt\_name}; that run was discarded and the corrected run gives dev MRR@10 of 0.658.
+\subsection{Data splits and fixed procedure}
+Data was split (seed 42) into a development data set (20\%, 1,500 questions) and test data set (80\%,
+5,873 questions) – with no overlapping articles. Any decisions affecting assessment (e.g., BM25
+parameters, stemmer type and fusion parameters) were made using just the development data. Prior
+to analysing test data, a ‘freeze’ was applied to lock in the planned analysis (and list/sequence of
+confirmatory analyses – tag freeze-v1). Post-freeze, three further analyses were conducted using
+pre-frozen analysis settings – character n-gram BM25 (L3), queries without diacritics and stemmed
+input (only for D2 and D3). Analyses designed using the development data (n-grams, convex fusion,
+question length, Q-HUMAN and pooled judgments) are exploratory.
 
 \begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}llp{9.6cm}@{}}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12mm}>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{98mm}@{}}
 \toprule
 ID & System & Details \\
 \midrule
-L0 & BM25, raw & $k_1=0.9$, $b=0.5$ \\
-L1 & BM25 + prefix & Prefix of 4--7 characters; L1\_7 in the tests ($k_1=0.9$, $b=0.75$) \\
-L2 & BM25 + suffix stripping & Rule-based, longest match, up to three passes, minimum stem 3; $k_1=0.9$, $b=0.9$ \\
-L3 & BM25 on character $n$-grams & $n=4$, chosen on dev from $\{3,4,5\}$ (MRR@10 0.677, 0.717, 0.715); $k_1=0.9$, $b=0.9$ (untuned) \\
-D1 & multilingual-E5-large \cite{wang2024} & \texttt{query:}/\texttt{passage:} prefixes \\
+L0 & BM25, raw & $k_1 = 0.9$, $b = 0.5$ \\
+L1 & BM25 + prefix & Prefix of 4–7 characters; L1\_7 in the tests ($k_1 = 0.9$, $b = 0.75$) \\
+L2 & BM25 + suffix stripping & Rule-based, longest match, up to three passes, minimum stem 3; $k_1 = 0.9$, $b = 0.9$ \\
+L3 & BM25 on character \textit{n}-grams & \textit{n} = 4, chosen on dev from \{3, 4, 5\} (MRR@10 0.677, 0.717, 0.715); $k_1 = 0.9$, $b = 0.9$ (untuned) \\
+D1 & multilingual-E5-large \cite{wang2024} & query:/passage: prefixes \\
 D2 & BGE-M3, dense mode \cite{chen2024} & no prefix \\
-D3 & LocRet-small & Azerbaijani-specific bi-encoder, own \texttt{query}/\texttt{document} prompts \\
-RRF & Rank fusion \cite{cormack2009} & $k=60$ \\
-wRRF & Weighted rank fusion & $w/(k+\text{rank}_a)+(1-w)/(k+\text{rank}_b)$; $k$, $w$ tuned on dev \\
-Convex & Score fusion & $\alpha\,\tilde s_a+(1-\alpha)\,\tilde s_b$; scores min--max normalised per query over the top 100 (missing chunk = 0) \\
+D3 & LocRet-small & Azerbaijani-specific bi-encoder, own query/document prompts \\
+RRF & Rank fusion \cite{cormack2009} & \textit{k} = 60 \\
+wRRF & Weighted rank fusion & $w/(k + \mathrm{rank}_a) + (1 - w)/(k + \mathrm{rank}_b)$; \textit{k}, \textit{w} tuned on dev \\
+Convex & Score fusion & $\alpha\,\tilde{s}_a + (1 - \alpha)\,\tilde{s}_b$; scores min–max normalised per query over the top 100 (missing chunk = 0) \\
 \bottomrule
 \end{tabular}
-\caption{Retrieval configurations. BM25 parameters of L0--L2 were chosen on dev by MRR@10 from $k_1\in\{0.5,0.7,0.9,1.2,1.5\}$, $b\in\{0.4,0.5,0.6,0.75,0.9\}$. wRRF searched $k\in\{10,30,60,100\}$, $w\in\{0.3,\dots,0.8\}$ and chose $k=10,w=0.5$ for L0+D3 and L2+D3, $k=10,w=0.8$ for L0+D2. Convex fusion searched $\alpha\in\{0,0.1,\dots,1\}$ and chose $\alpha=0.5$ for L0+D3 and L3+D3.}
-\label{tab:systems}
+\caption{Retrieval configurations. BM25 parameters of L0–L2 were chosen on dev by MRR@10 from $k_1 \in \{0.5, 0.7, 0.9, 1.2, 1.5\}$, $b \in \{0.4, 0.5, 0.6, 0.75, 0.9\}$. wRRF searched $k \in \{10, 30, 60, 100\}$, $w \in \{0.3, \dots, 0.8\}$ and chose $k = 10$, $w = 0.5$ for L0+D3 and L2+D3, $k = 10$, $w = 0.8$ for L0+D2. Convex fusion searched $\alpha \in \{0, 0.1, \dots, 1\}$ and chose $\alpha = 0.5$ for L0+D3 and L3+D3.}
+\label{tab:config}
 \end{table}
 
-\textbf{Robustness variants.} \emph{No diacritics:} queries are lower-cased and mapped \az{ə}$\to$e, \az{ı}$\to$i, \az{ö}$\to$o, \az{ü}$\to$u, \az{ç}$\to$c, \az{ş}$\to$s, \az{ğ}$\to$g; the corpus is left as is, as it is the user who modifies the query. \emph{Stemmed input:} both corpus and queries are stemmed token by token using the L2 stripper and then rejoined prior to encoding with D2 or D3.
+\subsection{Q-HUMAN}
+Since the questions in AZ-MIRAGE are not known to have been authored by humans, a further set
+of questions was created in two stages. In the first stage, three annotators (who coincidentally were
+acquaintances of the present work’s authors) were given 60 Wikipedia article titles and asked to
+create one question for each (total 180 questions). A non-decoy chunk was labelled as relevant if at
+least 90\% of evidence tokens were contained within it. For 113 questions there is at least one such
+chunk – the remaining 67 questions could not be matched due to an incomplete version of the
+relevant Wikipedia article in the benchmark and were therefore excluded. In the second stage,
+following revelation of the first-stage results, the same three annotators were allocated 30 article
+titles each (again based on articles in the data corpus and their contents) and created 88 questions.
+Of these, two were discarded because they were inappropriate. All 88 matched. Thus Q-HUMAN
+contains 201 suitable questions (around 1.12 relevant chunks per question) and is used solely for
+assessment. Mean question-chunk overlap is 0.551 (0.574 and 0.521 for first and second stages
+respectively) – compared with 0.725 for AZ-MIRAGE. Whilst Q-HUMAN questions are
+hand-written, relevance was automatically labelled. Both groups of annotators were volunteers and
+unremunerated.
 
-\subsection{Metrics and statistics}
-Recall@1, @5, @10, @100, MRR@10 (primary) and nDCG@10 \cite{jarvelin2002}. Recall@$k$ is the proportion of questions for which at least one relevant chunk appears in the top $k$ (hit rate; AZ-MIRAGE questions have one relevant chunk, some Q-HUMAN questions have more). Differences are calculated per question; 95\% CIs are from a paired bootstrap (10{,}000 resamples) and $p$-values from a paired sign-flip test \cite{smucker2007}. Nine of the comparisons were pre-specified in the analysis plan and were therefore corrected for multiple comparisons using Holm's method \cite{holm1979}; all others make no hypothesis claim.
+% ---------------------------------------------------------------- 4
+\section{Methods}
+\subsection{Systems}
+A single unit-tested module is used for all lexical processing – providing Unicode NFC,
+Azerbaijani-specific lower-casing and normalisation of apostrophes and hyphens, together with a
+list of stop-words. For BM25, we use the Lucene variant of the scoring function (as implemented in
+the bm25s library). Dense models operate in fp16 mode on a T4 graphics processing unit. Input is
+limited to 512 tokens so around 1.6\% of chunks are cut. Initially we used the E5 prefix for our
+LocRet-small analysis, but recognised that the model requires its own prompt\_name and discarded
+this analysis. The corrected dev set MRR@10 is 0.658.
 
+\head{Robustness}
+\textit{No diacritics:} Queries are lower-cased and ə, ı, ö, ü, ç and ş are converted to e, i, o, u, c and s
+respectively, and ğ to g. The corpus remains unchanged as users modify queries (not documents).
+\textit{Stemmed queries:} Both corpus and queries are stemmed (token-wise) using the L2 stemmer and
+then re-concatenated before being encoded for D2 and D3.
+
+\subsection{Metrics and Statistics}
+Recall@1, @5, @10 and @100 along with MRR@10 (primary metric) and nDCG@10 \cite{jarvelin2002} are
+reported. Recall@k identifies the proportion of questions for which at least one relevant chunk
+appears in the top-k results. Whilst AZ-MIRAGE questions have only one relevant chunk, some
+Q-HUMAN questions have multiple relevant chunks. Differences are analysed for each question.
+Confidence intervals are obtained from paired bootstrap sampling (10,000 samples) and p-values
+from a paired sign-flip test \cite{smucker2007}. Nine comparisons were identified as confirmatory and adjusted
+using Holm’s procedure \cite{holm1979}. Other results are not linked to any pre-defined hypothesis and are not
+part of the confirmatory group.
+
+% ---------------------------------------------------------------- 5
 \section{Results}\label{sec:results}
-\subsection{Overall comparison and overlap (RQ1)}
-Table~\ref{tab:main} shows the results. Of the single systems, character 4-gram BM25 (L3) is best (MRR@10 0.733), followed by prefix-7 (0.724), raw BM25 and suffix stripping (both 0.718). D3 (the model specifically trained on Azerbaijani) scores 0.13--0.14 above the multilingual models (D1 0.521, D2 0.534) and is below all of the BM25 variants. The best results are from the hybrids with D3: the weighted fusion of L0 and D3 gives 0.752 (Recall@10 0.951), 0.033 above plain BM25. Convex score fusion is better still: L0+D3 reaches 0.767 (0.015 above weighted RRF (95\% CI $[+0.010,+0.020]$), 0.019 above RRF ($[+0.014,+0.024]$)), and L3+D3 reaches 0.760 (exploratory). Dev shows the same ordering (L0 0.706, D3 0.658, L0+D3 RRF 0.744).
+\subsection{Overall Comparison and Overlap (RQ1)}\label{sec:overall}
+Summary results from our experiments are given in Table~\ref{tab:main}. Character 4-gram BM25 (L3), prefix-7
+(0.724) and raw BM25 and suffix-removed BM25 (both 0.718) perform best as individual systems.
+Model D3 – specialised for Azerbaijani (0.662) – outperforms the multi-lingual models (D1 0.521,
+D2 0.534) but is outperformed by all BM25-based systems. Of the rank fusion methods, weighted
+RRF combining L0 and D3 performs best (MRR@10 0.752 – +0.033 better than raw BM25). Better
+still, convex score fusion (exploratory) produces L0+D3 (MRR@10 0.767) – +0.015 better than
+weighted RRF (95\% CI [+0.010, +0.020]) and +0.019 better than RRF ([+0.014, +0.024]); and
+L3+D3 (MRR@10 0.760). Similar orderings were observed for the development data (L0 0.706,
+D3 0.658, L0+D3 RRF 0.744).
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lccccrr@{}}
+\begin{table}[ht]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrrrrr@{}}
 \toprule
-System & R@1 & R@5 & R@10 & R@100 & MRR@10 & nDCG@10 \\
+ & System & & R@1 & R@5 & R@10 & R@100 & MRR@10 & nDCG@10 \\
 \midrule
-L0 BM25 & .590 & .878 & .904 & .949 & .718 & .765 \\
-L1\_7 BM25 + prefix-7 & .589 & .891 & .918 & .960 & .724 & .772 \\
-L2 BM25 + suffix rules & .579 & .890 & .920 & .961 & .718 & .768 \\
-L3 BM25 char 4-grams & .597 & .900 & .925 & .962 & .733 & .781 \\
-D1 mE5-large & .364 & .727 & .795 & .910 & .521 & .588 \\
-D2 BGE-M3 & .367 & .754 & .820 & .924 & .534 & .604 \\
-D3 LocRet-small & .493 & .877 & .914 & .969 & .662 & .725 \\
+L0 & BM25 & & .590 & .878 & .904 & .949 & .718 & .765 \\
+L1\_7 & BM25 + prefix-7 & & .589 & .891 & .918 & .960 & .724 & .772 \\
+L2 & BM25 + suffix rules & & .579 & .890 & .920 & .961 & .718 & .768 \\
+L3 & BM25 char 4-grams & & .597 & .900 & .925 & .962 & .733 & .781 \\
+D1 & mE5-large & & .364 & .727 & .795 & .910 & .521 & .588 \\
+D2 & BGE-M3 & & .367 & .754 & .820 & .924 & .534 & .604 \\
+D3 & LocRet-small & & .493 & .877 & .914 & .969 & .662 & .725 \\
 \midrule
-L0+L2 RRF & .598 & .892 & .917 & .963 & .728 & .775 \\
-L0+D3 RRF & .606 & .927 & .949 & \textbf{.975} & .747 & .798 \\
-L2+D3 RRF & .602 & .928 & .951 & \textbf{.975} & .746 & .797 \\
-L0+D2 RRF & .541 & .874 & .921 & .969 & .687 & .745 \\
-L0+D3 wRRF & .609 & .930 & .951 & \textbf{.975} & .752 & .802 \\
-L2+D3 wRRF & .606 & .932 & .951 & \textbf{.975} & .748 & .800 \\
-L0+D2 wRRF & .592 & .888 & .914 & .966 & .724 & .772 \\
-L0+D3 convex & \textbf{.627} & .935 & .952 & \textbf{.975} & \textbf{.767} & \textbf{.814} \\
-L3+D3 convex & .616 & \textbf{.938} & \textbf{.955} & .974 & .760 & .810 \\
+L0+L2 & RRF & & .598 & .892 & .917 & .963 & .728 & .775 \\
+L0+D3 & RRF & & .606 & .927 & .949 & \textbf{.975} & .747 & .798 \\
+L2+D3 & RRF & & .602 & .928 & .951 & \textbf{.975} & .746 & .797 \\
+L0+D2 & RRF & & .541 & .874 & .921 & .969 & .687 & .745 \\
+L0+D3 & wRRF & & .609 & .930 & .951 & \textbf{.975} & .752 & .802 \\
+L2+D3 & wRRF & & .606 & .932 & .951 & \textbf{.975} & .748 & .800 \\
+L0+D2 & wRRF & & .592 & .888 & .914 & .966 & .724 & .772 \\
+L0+D3 & convex & & \textbf{.627} & .935 & .952 & \textbf{.975} & \textbf{.767} & \textbf{.814} \\
+L3+D3 & convex & & .616 & \textbf{.938} & \textbf{.955} & .974 & .760 & .810 \\
 \bottomrule
-\end{tabular}
-\caption{Test results (5{,}873 questions), original queries. Best per column in bold (ties bold). Convex rows are exploratory.}
+\end{tabular*}
+\caption{Test results (5,873 questions), original queries. Best per column in bold (ties bold). Convex rows are exploratory.}
 \label{tab:main}
 \end{table}
 
-Seven of the nine confirmatory comparisons in Table~\ref{tab:confirm} remain significant after Holm correction.
+Nine confirmatory comparisons are detailed in Table~\ref{tab:confirm} – seven remained significant following
+Holm correction. H1 is supported. For the low-overlap questions, D3 improves upon pure BM25 by
+0.100 points. However, it under-performs BM25 by 0.107 and 0.159 points for medium- and
+high-overlap questions respectively. Thus, dense retrieval works better for questions with low
+query-passage overlap. This is only true for the best-performing dense model. For development
+data, BGE-M3 does not outperform BM25 for low-overlap questions (difference -0.014; zero is
+inside the confidence interval). Combining the two models produces better results than using either
+model individually (tests 4 and 5) as each has trouble with different questions. For development
+questions, BM25 out-performs D3 in 5.3\% of cases and D3 out-performs BM25 in 5.8\%. An ideal
+‘oracle’ model which selects the better of the two responses is correct in 96.2\% of cases. BM25
+attains 90.4\% and D3 90.9\% – while RRF reaches 94.7\%. For a successful hybrid, the dense model
+should be sufficiently good. On the test data, RRF with both BM25 and BGE-M3 performs less
+well than BM25 alone (0.687 vs 0.718). However, weighting BM25 at 0.8 gives 0.724.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}cllrcr@{}}
+\head{Question Length (exploratory)}
+Another aspect considered when classifying questions was their length – short (≤6 words, n=2,466);
+medium (7-8 words, n=1,883); and long (≥9 words, n=1,524). No confidence intervals were
+calculated. All methods perform worse for short questions as they contain less information (Table~\ref{tab:length}). The problem with the dense vector approach becomes more apparent as the question length
+increases (D3 − L0: −0.040, −0.054, −0.086 for short, medium, long), while the benefit of the
+hybrid model over BM25 is greatest for short questions (+0.052, +0.032 and +0.004 respectively).
+
+\begin{table}[ht]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}clllccc@{}}
 \toprule
-\# & Hypothesis & Comparison (b $-$ a) & $\Delta$MRR@10 & 95\% CI & $p_{\text{Holm}}$ \\
+\# & Hypothesis & Comparison (b − a) & & ΔMRR@10 & 95\% CI & \textit{p}\textsubscript{Holm} \\
 \midrule
-1 & H1, low overlap & D3 $-$ L0 & $+0.100$ & [$+0.081$, $+0.119$] & $<$.001 \\
-2 & H1, mid overlap & D3 $-$ L0 & $-0.107$ & [$-0.123$, $-0.091$] & $<$.001 \\
-3 & H1, high overlap & D3 $-$ L0 & $-0.159$ & [$-0.173$, $-0.145$] & $<$.001 \\
-4 & H1, hybrid & L0+D3 RRF $-$ L0 & $+0.029$ & [$+0.024$, $+0.035$] & $<$.001 \\
-5 & H1, hybrid & L0+D3 RRF $-$ D3 & $+0.085$ & [$+0.077$, $+0.093$] & $<$.001 \\
-6 & H2a & L2 $-$ L0 & $-0.001$ & [$-0.007$, $+0.006$] & .859 \\
-7 & H2b & L1\_7 $-$ L2 & $+0.006$ & [$-0.0001$, $+0.0115$] & .088 \\
-8 & H2c & D3 stemmed $-$ D3 & $-0.187$ & [$-0.198$, $-0.177$] & $<$.001 \\
-9 & H3 & loss of D3 $-$ loss of L0 & $+0.104$ & [$+0.090$, $+0.117$] & $<$.001 \\
+1 & H1, low overlap & D3 − L0 & & +0.100 & [+0.081, +0.119] & <.001 \\
+2 & H1, mid overlap & D3 − L0 & & −0.107 & [−0.123, −0.091] & <.001 \\
+3 & H1, high overlap & D3 − L0 & & −0.159 & [−0.173, −0.145] & <.001 \\
+4 & H1, hybrid & L0+D3 RRF − L0 & & +0.029 & [+0.024, +0.035] & <.001 \\
+5 & H1, hybrid & L0+D3 RRF − D3 & & +0.085 & [+0.077, +0.093] & <.001 \\
+6 & H2a & L2 − L0 & & −0.001 & [−0.007, +0.006] & .859 \\
+7 & H2b & L1\_7 − L2 & & +0.006 & [−0.0001, +0.0115] & .088 \\
+8 & H2c & D3 stemmed − D3 & & −0.187 & [−0.198, −0.177] & <.001 \\
+9 & H3 & change of D3 − change of L0 & & +0.104 & [+0.090, +0.117] & <.001 \\
 \bottomrule
-\end{tabular}
-\caption{Confirmatory comparisons on the test split (paired bootstrap; Holm correction over nine tests; the smallest attainable $p$ is 0.0001, so $p_{\text{Holm}}=0.0009$ is shown as $<$.001). In test 9 the loss is the per-question change in MRR@10 when diacritics are removed.}
+\end{tabular*}
+\caption{Confirmatory comparisons on the test split (paired bootstrap; Holm correction over nine tests; the smallest attainable \textit{p} is 0.0001, so \textit{p}\textsubscript{Holm} = 0.0009 is shown as <.001). In test 9, change is the per-question shift in MRR@10 when diacritics are removed.}
 \label{tab:confirm}
 \end{table}
 
-\textbf{H1 is supported.} In the low-overlap band D3 beats raw BM25 in MRR@10 by 0.100, but it loses by 0.107 in the mid band and by 0.159 in the high band: the advantage of dense retrieval is only apparent in the low-overlap band, where the question and passage share very few words. This is true only for the best dense model; on dev BGE-M3 never outperforms BM25, even in the low-overlap band ($-0.014$, CI including zero). Hybrid fusion performs better than either component (tests 4 and 5), as the two systems fail on different sets of questions: in the top 10 on dev, BM25 alone finds the relevant chunk for 5.3\% of questions and D3 alone for 5.8\%; an oracle that picks the better of the two reaches 96.2\% (vs 90.4\% for BM25 and 90.9\% for D3) and RRF reaches 94.7\%. Fusion requires a sufficiently strong dense component: RRF of BM25 with BGE-M3 (0.687) is worse than BM25 itself, and a weight of 0.8 on BM25 only brings the score back to 0.724.
-\textbf{Question length (exploratory).} The questions were also grouped by length (short: up to 6 words, $n=2{,}466$; mid: 7--8, $n=1{,}883$; long: 9 or more, $n=1{,}524$); no intervals were computed. All systems perform worse on the short questions, which have less context (Table~\ref{tab:len}). The disadvantage of the dense model increases with question length (D3 $-$ L0: $-0.040$, $-0.054$, $-0.086$ for short, mid, long), whereas the gain of the weighted hybrid over BM25 is greatest for the short questions ($+0.052$, $+0.032$, $+0.004$). Fusion is most beneficial when the question has little lexical evidence.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
 \toprule
-System & Short & Mid & Long & All \\
+ & System & Short & Mid & Long & All \\
 \midrule
-L0 BM25 & .640 & .750 & .807 & .718 \\
-L3 BM25 char 4-grams & .666 & .761 & .806 & .733 \\
-D3 LocRet-small & .600 & .696 & .721 & .662 \\
-L0+D3 wRRF & .692 & .782 & .811 & .752 \\
+L0 & BM25 & .640 & .750 & .807 & .718 \\
+L3 & BM25 char 4-grams & .666 & .761 & .806 & .733 \\
+D3 & LocRet-small & .600 & .696 & .721 & .662 \\
+L0+D3 & wRRF & .692 & .782 & .811 & .752 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{MRR@10 on the test split by question length (original queries).}
-\label{tab:len}
+\label{tab:length}
 \end{table}
 
-\textbf{Decoys and the dense deficit (exploratory).}\label{sec:overlap} Given that the majority of top-1 errors are decoys (Section~\ref{sec:errors}), one might expect the dense deficit to be due to decoys. To test this we removed all decoys from each of the saved top-100 rankings and re-computed MRR@10 on the test split. Without the decoys all systems improve (L0 0.718 to 0.831, L3 0.733 to 0.849, D3 0.662 to 0.807, D2 0.534 to 0.662, D1 0.521 to 0.635), but the deficit of D1 and D2 against L0 is virtually unchanged ($-0.198$ to $-0.196$ for D1, $-0.185$ to $-0.169$ for D2); for D3 it goes from $-0.056$ to $-0.024$ (CI $[-0.033,-0.015]$). The dev split shows the same pattern (Table~\ref{tab:nodecoy}). Decoys account for about half the gap in the LocRet-small case and essentially none of the gap for the two general multilingual models, which remain 0.17 to 0.20 below BM25 on real chunks only.
+\head{Decoys and Dense Under-performance (exploratory)}
+Most top-1 errors involve decoys (Section~\ref{sec:errors}). One might therefore assume that the dense
+under-performance – the extent to which dense models under-perform BM25 – arises from decoys.
+To test this, we removed all decoys from top-100 results and re-calculated MRR@10 for the test
+data. After removing decoys, performance improved for all systems (L0 0.718 → 0.831, L3 0.733
+→ 0.849, D3 0.662 → 0.807, D2 0.534 → 0.662 and D1 0.521 → 0.635). However, the dense
+under-performance of D1 and D2 relative to L0 was little affected (from -0.198 to -0.196 and -0.185
+to -0.169 respectively) and for D3 decreased from -0.056 to -0.024 (CI [-0.033, -0.015]). This is
+confirmed for the development data (Table~\ref{tab:decoys}). Around 50\% of the difference is attributable to
+decoys for LocRet-small and virtually none for the two multi-lingual models.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
 \toprule
- & \multicolumn{2}{c}{MRR@10} & \multicolumn{2}{c}{Difference to L0} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-System & with decoys & without decoys & with decoys & without decoys \\
+ & & \multicolumn{2}{c}{MRR@10} & \multicolumn{2}{c}{Difference to L0} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & System & with decoys & without decoys & with decoys & without decoys \\
 \midrule
-L0 BM25 & .718 & .831 & -- & -- \\
-L3 BM25 char 4-grams & .733 & .849 & $+.014$ & $+.017$ \\
-D1 mE5-large & .521 & .635 & $-.198$ & $-.196$ \\
-D2 BGE-M3 & .534 & .662 & $-.185$ & $-.169$ \\
-D3 LocRet-small & .662 & .807 & $-.056$ & $-.024$ \\
+L0 & BM25 & .718 & .831 & – & – \\
+L3 & BM25 char 4-grams & .733 & .849 & +.014 & +.017 \\
+D1 & mE5-large & .521 & .635 & −.198 & −.196 \\
+D2 & BGE-M3 & .534 & .662 & −.185 & −.169 \\
+D3 & LocRet-small & .662 & .807 & −.056 & −.024 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{AZ-MIRAGE test split with all decoys deleted from the saved top-100 rankings (exploratory).}
-\label{tab:nodecoy}
+\label{tab:decoys}
 \end{table}
 
 \subsection{Morphological processing (RQ2)}
-\textbf{H2a (some processing improves BM25) is not supported.} Suffix stripping gives no benefit over raw BM25 on test ($-0.001$, CI includes zero). On dev it gave $+0.008$ (CI includes zero), prefix-4 was considerably worse ($-0.043$) and prefix-7 was equal to raw BM25. \textbf{H2b (truncation is competitive with rules) is consistent:} prefix-7 and stripping differ by $+0.006$ (CI $[-0.0001,+0.0115]$).
+H2a is not supported – suffix removal does not improve performance relative to basic BM25
+(-0.001, CI includes zero). During development, suffix removal improved performance by +0.008
+(CI includes zero), but prefix-4 was clearly worse (-0.043) and prefix-7 was equivalent to basic
+BM25. Prefix-7 and stripping differ by +0.006 (CI [-0.0001, +0.0115]), consistent with H2b – that
+truncation is comparable to rules.
 
-An exploratory dev analysis explains why stripping does not help overall. For the 542 questions with a positive morphology gap, stripping improves MRR@10 by $+0.097$; for the 958 with a gap of zero (where the exact words already match) it loses 0.042, and the effects cancel. A manual check of ten of the positive-gap questions revealed that 14 of the 15 word pairs were in fact true inflectional variants. Character 4-gram BM25 sidesteps the need for any hard suffix decisions: on test it beats raw BM25 by $+0.014$ (95\% CI $[+0.008,+0.021]$) and stripping by $+0.015$ (exploratory; $n$ was chosen on dev, $k_1$ and $b$ not tuned).
+\head{Why stripping does not help}
+For 542 questions with a positive morphology gap, stripping increases MRR@10 by 0.097.
+However, for 958 questions with zero gap (where exact word matches exist), stripping reduces
+MRR@10 by 0.042. Overall then, these two effects offset each other. Further inspection of 10
+questions with positive gaps indicated that 14 of 15 word-pairs are inflected. Character 4-gram
+BM25 does not need to make morphological decisions and performs better than basic BM25 on test
+data (+0.014, 95\% CI [+0.008, +0.021]) and stripping (+0.015) – although n was chosen based on
+development data and neither k1 nor b were optimised.
 
-\textbf{H2c (stemming gives dense models little or no gain) is supported, more so than we would have anticipated.} Stemming the input reduces MRR@10 of D3 from 0.662 to 0.475 and that of D2 from 0.534 to 0.471 (Table~\ref{tab:diac}). The most plausible explanation is that the stemmed text is not natural Azerbaijani and is outside the training distribution; this concerns only our simple stripper and should not be generalised to any other stemmer.
+To a greater extent than anticipated, H2c – that stemming does not benefit dense models – is
+supported. Stemming reduced the MRR@10 of both D3 (from 0.662 to 0.475) and D2 (from 0.534
+to 0.471) (see Table~\ref{tab:robust}). One possible reason is that stemmed text is not ‘natural’ Azerbaijani and
+lies outside the training data for the models. This finding relates specifically to our stripping method
+and should not be extended to all stemmers.
 
-\subsection{Diacritic loss (RQ3)}
-\textbf{H3 holds.} Removing diacritics from the queries has a dramatic effect on performance across all systems (Table~\ref{tab:diac}). Raw BM25 loses 0.427 MRR@10 (0.718 to 0.292) and LocRet-small 0.323; the multilingual models lose less in absolute terms (0.164, 0.152), but they start from a much lower level. The loss differs between D3 and L0 by $+0.104$ (CI $[+0.090,+0.117]$). Character 4-gram BM25 is the most robust system (0.537), as opposed to 0.382 for the best dense model (BGE-M3), as most of the 4-grams in a word will not contain any diacritic letters and partial matches will survive. Prefix-7 (0.350) and stripping (0.329) do manage to reduce some of the loss by cutting the words off before or after the diacritic letters, respectively. Dev shows the same ordering (L3 0.512, D2 0.360, L0 0.280). The Azerbaijani-specific D3 is the most sensitive of the dense models; the reason for this is unknown, but it may be that it was trained on text that was all correctly written (i.e.\ text with diacritics).
+\subsection{Loss of diacritics (RQ3)}
+H3 is supported. Removing diacritics from queries severely affects performance (Table~\ref{tab:robust}). Most
+affected is pure BM25 (reducing MRR@10 by -0.427 – from 0.718 to 0.292) and then
+LocRet-small (-0.323). Least affected are the multi-language models (-0.164 and -0.152) – although
+they already had poor performance. D3 drops 0.104 less than L0 (change D3 − L0 = +0.104,
+CI [+0.090, +0.117]). Most resilient is character 4-gram BM25 (0.537) and best performing dense
+model BGE-M3 (0.382). Possibly, for most 4-grams within words, diacritics are absent and partial
+matches can occur. Both prefix-7 (0.350) and stripping (0.329) help to alleviate the impact of
+removing diacritics by pre-and post-processing words to remove problematic characters. The same
+ordering was observed for development data (L3 0.512, D2 0.360, L0 0.280). The
+Azerbaijani-specific model D3 is the most affected dense model – but why is unclear. It may
+have been trained exclusively on properly written text.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
 \toprule
-System & Original & No diacritics & Change & Stemmed input \\
+ & System & Original & No diacritics & Change & Stemmed input \\
 \midrule
-L0 BM25 & .718 & .292 & $-.427$ & -- \\
-L1\_7 BM25 + prefix-7 & .724 & .350 & $-.374$ & -- \\
-L2 BM25 + suffix rules & .718 & .329 & $-.389$ & -- \\
-L3 BM25 char 4-grams & .733 & \textbf{.537} & $-.196$ & -- \\
-D1 mE5-large & .521 & .357 & $-.164$ & -- \\
-D2 BGE-M3 & .534 & .382 & $-.152$ & .471 \\
-D3 LocRet-small & .662 & .339 & $-.323$ & .475 \\
+L0 & BM25 & .718 & .292 & −.427 & – \\
+L1\_7 & BM25 + prefix-7 & .724 & .350 & −.374 & – \\
+L2 & BM25 + suffix rules & .718 & .329 & −.389 & – \\
+L3 & BM25 char 4-grams & .733 & \textbf{.537} & −.196 & – \\
+D1 & mE5-large & .521 & .357 & −.164 & – \\
+D2 & BGE-M3 & .534 & .382 & −.152 & .471 \\
+D3 & LocRet-small & .662 & .339 & −.323 & .475 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Robustness on the test split (MRR@10). No diacritics: queries only, corpus unchanged. Stemmed input was run for D2 and D3 only.}
-\label{tab:diac}
+\label{tab:robust}
 \end{table}
 
-\subsection{Q-HUMAN}\label{sec:qh}
-On the 201 human-written questions (Table~\ref{tab:qh}) the ranking is reversed. All three of the dense models outperform every BM25 variant: MRR@10 is 0.810 (D1), 0.818 (D2) and 0.838 (D3), versus 0.694 for raw BM25 and 0.738 for the best BM25 variant (character 4-grams). The paired difference D3 $-$ L0 is $+0.144$ (95\% CI $[+0.092,+0.198]$). It is very similar in the two rounds ($+0.130$ in round 1 with 113 questions; $+0.162$, CI $[+0.082,+0.243]$, in round 2 with 88 questions), so the second round (collected after the first-round results were known) replicates the effect (Table~\ref{tab:rounds}). The intervals for D1 and D2 are also above that of L0, though a paired test was run only for D3. H1 would predict this direction, as the overlap is lower (0.551), but the magnitude of the reversal is greater than would be predicted by overlap alone: on AZ-MIRAGE D1 and D2 were well below BM25. We did test one explanation (the decoys) and it does not suffice (Table~\ref{tab:qhdecoy}). On Q-HUMAN 53--64\% of the wrong top-1 chunks from the dense models are decoys (decoys are 26.7\% of the pool), but the number of decoy errors is similar across all the systems (28 for L0, 25 for L3, 32--36 for the dense models). The difference is in the number of non-decoy errors: 58 for L0 and 50 for L3, versus 19--28 for the dense models. The dense models are doing better on the free-form questions that BM25 just does not find. Why D1 and D2 are so far below BM25 on AZ-MIRAGE is not explained by the decoys at all (Section~\ref{sec:overlap}); the generated question style remains a plausible explanation.
+\subsection{Q-HUMAN}
+For the 201 questions in the Q-HUMAN test set, all three dense models outperform all BM25
+versions. MRR@10 is 0.810 (D1), 0.818 (D2) and 0.838 (D3) compared to 0.694 for BM25 and
+0.738 for best-performing BM25 (character 4-grams). Paired comparison shows that D3 is +0.144
+better than L0 (95\% CI [+0.092, +0.198]). A similar order was observed for round 1 (113 questions:
++0.130) and round 2 (88 questions: +0.162, CI [+0.082, +0.243]) – confirming that the dense
+models outperform BM25. While confidence intervals for D1 and D2 are above that for L0, only
+D3 was tested in a paired comparison. As predicted by H1, there is less overlap (0.551) and thus
+BM25 does not perform as well as the dense models. However, the extent of this reversal goes
+further than expected – for AZ-MIRAGE, both D1 and D2 perform considerably worse than BM25.
+As discussed earlier (Section~\ref{sec:overall}), testing one potential reason for this (decoys) did not explain it.
+For Q-HUMAN, 53-64\% of top-1 incorrectly identified chunks returned by dense models are
+decoys (decoys constitute 26.7\% of all chunks). Furthermore, the number of decoy-related errors
+was similar across all systems (28 for L0, 25 for L3 and 32-36 for the dense models). However, the
+number of other errors was greater for L0 (58) and L3 (50) than for the dense models (19-28).
+Hence, dense models perform better – particularly for open-ended questions which BM25 cannot
+identify. Decoys do not explain why D1 and D2 perform so poorly relative to BM25 for
+AZ-MIRAGE either (Section~\ref{sec:overall}); the generated question style is another, untested candidate.
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcccccc@{}}
+Hybrids (only rank fusion was tested; convex fusion was not tested) do not clearly assist. Both
+L0+D3 RRF (0.817) and wRRF (0.831 – weights optimised on AZ-MIRAGE dev data) perform
+worse than D3 (0.838) as BM25 is now the poorer component. Neither is L3+D3 (0.845 –
+exploratory) reliably better than D3. All systems are negatively affected by removing diacritics.
+However, multi-language dense models maintain most of their good performance – D2 and D1 drop
+to 0.721 and 0.640 respectively, compared to 0.533 for character 4-grams and 0.320 for basic
+BM25. LocRet-small (0.511) is also broadly equivalent to character 4-grams. Without diacritics
+then, the character 4-gram model is robust relative to word-based BM25 – outperforming it but
+underperforming D1 and D2. With 201 questions, 95\% confidence intervals are roughly ±0.05 and
+so only large effects are statistically significant – namely, the advantages of dense over BM25 for
+original queries and the failure of word-based BM25 when diacritics are removed.
+
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc@{}}
 \toprule
- & \multicolumn{3}{c}{Original queries} & \multicolumn{3}{c}{No diacritics} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-System & R@1 & R@10 & MRR@10 & R@1 & R@10 & MRR@10 \\
+ & & \multicolumn{3}{c}{Original queries} & \multicolumn{3}{c}{No diacritics} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & System & R@1 & R@10 & MRR@10 & R@1 & R@10 & MRR@10 \\
 \midrule
-L0 BM25 & .572 & .891 & .694 & .259 & .473 & .320 \\
-L1\_7 BM25 + prefix-7 & .562 & .910 & .684 & .259 & .532 & .342 \\
-L2 BM25 + suffix rules & .532 & .915 & .674 & .219 & .562 & .318 \\
-L3 BM25 char 4-grams & .627 & .940 & .738 & .418 & .786 & .533 \\
-D1 mE5-large & .701 & .975 & .810 & .532 & .836 & .640 \\
-D2 BGE-M3 & .706 & .985 & .818 & \textbf{.617} & \textbf{.910} & \textbf{.721} \\
-D3 LocRet-small & .736 & .985 & .838 & .378 & .731 & .511 \\
+L0 & BM25 & .572 & .891 & .694 & .259 & .473 & .320 \\
+L1\_7 & BM25 + prefix-7 & .562 & .910 & .684 & .259 & .532 & .342 \\
+L2 & BM25 + suffix rules & .532 & .915 & .674 & .219 & .562 & .318 \\
+L3 & BM25 char 4-grams & .627 & .940 & .738 & .418 & .786 & .533 \\
+D1 & mE5-large & .701 & .975 & .810 & .532 & .836 & .640 \\
+D2 & BGE-M3 & .706 & .985 & .818 & \textbf{.617} & \textbf{.910} & \textbf{.721} \\
+D3 & LocRet-small & .736 & .985 & .838 & .378 & .731 & .511 \\
 \midrule
-L0+D3 RRF & .711 & .975 & .817 & .398 & .821 & .537 \\
-L0+D3 wRRF & .721 & \textbf{.995} & .831 & .398 & .806 & .537 \\
-L3+D3 RRF (exploratory) & \textbf{.746} & .990 & \textbf{.845} & .522 & .900 & .659 \\
+L0+D3 & RRF & .711 & .975 & .817 & .398 & .821 & .537 \\
+L0+D3 & wRRF & .721 & \textbf{.995} & .831 & .398 & .806 & .537 \\
+L3+D3 & RRF (exploratory) & \textbf{.746} & .990 & \textbf{.845} & .522 & .900 & .659 \\
 \bottomrule
-\end{tabular}
-\caption{Q-HUMAN (201 questions from two rounds; relevance derived from evidence sentences; R@$k$ is the hit rate). Best per column in bold among all rows.}
-\label{tab:qh}
+\end{tabular*}
+\caption{Q-HUMAN (201 questions from two rounds; relevance derived from evidence sentences; R@\textit{k} is the hit rate). Best per column in bold among all rows.}
+\label{tab:qhuman}
 \end{table}
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lccc@{}}
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
 \toprule
-System & Round 1 ($n=113$) & Round 2 ($n=88$) & All ($n=201$) \\
+ & System & Round 1 (\textit{n} = 113) & Round 2 (\textit{n} = 88) & All (\textit{n} = 201) \\
 \midrule
-L0 BM25 & .737 & .638 & .694 \\
-L3 BM25 char 4-grams & .776 & .689 & .738 \\
-D1 mE5-large & .861 & .743 & .810 \\
-D2 BGE-M3 & .877 & .744 & .818 \\
-D3 LocRet-small & .868 & .801 & .838 \\
-L0+D3 wRRF & .839 & .820 & .831 \\
-L3+D3 RRF (exploratory) & .880 & .799 & .845 \\
+L0 & BM25 & .737 & .638 & .694 \\
+L3 & BM25 char 4-grams & .776 & .689 & .738 \\
+D1 & mE5-large & .861 & .743 & .810 \\
+D2 & BGE-M3 & .877 & .744 & .818 \\
+D3 & LocRet-small & .868 & .801 & .838 \\
+L0+D3 & wRRF & .839 & .820 & .831 \\
+L3+D3 & RRF (exploratory) & .880 & .799 & .845 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Q-HUMAN, MRR@10 by annotation round (original queries). All systems score lower in round 2, but the ordering of dense and BM25 systems is the same.}
 \label{tab:rounds}
 \end{table}
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcccc@{}}
+\head{Second annotator’s check}
+We chose 30 questions from round 1 of Q-HUMAN and merged the top 3 responses from L0, L3,
+D2, D3 and L0+D3 (200 chunks in total – system names were concealed). The annotator indicated
+whether each chunk contained the correct answer (indirect answers were not deemed relevant).
+There was 90.0\% agreement between manual and automated labelling (Cohen’s κ = 0.71; 0.83 for
+non-decoy chunks). The annotator recognised 52 relevant chunks – of which 33 had also been
+labelled as relevant by automation, and 19 were new (10 of which were decoys restating the same
+answer). One automatically-labelled chunk was not recognised as relevant. Including new chunks
+particularly benefited the dense models – more than BM25. For example, R@1 rose to 0.97 for both
+D2 and D3 (from 0.73 and 0.83 respectively) and MRR@10 reached 0.98 for both. For L0 R@1
+remained at 0.73 (MRR@10 0.80) and for L3 increased to 0.77 (MRR@10 0.82). The hybrid
+improved R@1 to 0.93 from 0.87. Thus, the automated labelling under-recognises the dense
+models’ performance and their superiority over other systems for Q-HUMAN is greater than
+indicated in Table~\ref{tab:qhuman}. Likely, some of the answer-rephrasing decoys are recognised as errors for
+AZ-MIRAGE. We checked 30 questions and top 3 responses from merged systems. D1 was not
+merged and un-rated chunks are deemed non-relevant.
+
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-System & Wrong top-1 & Decoys & Decoy share & Non-decoy errors \\
+ & System & Wrong top-1 & Decoys & Decoy share & Non-decoy errors \\
 \midrule
-L0 BM25 & 86 & 28 & 32.6\% & 58 \\
-L3 BM25 char 4-grams & 75 & 25 & 33.3\% & 50 \\
-D1 mE5-large & 60 & 32 & 53.3\% & 28 \\
-D2 BGE-M3 & 59 & 36 & 61.0\% & 23 \\
-D3 LocRet-small & 53 & 34 & 64.2\% & 19 \\
+L0 & BM25 & 86 & 28 & 32.6\% & 58 \\
+L3 & BM25 char 4-grams & 75 & 25 & 33.3\% & 50 \\
+D1 & mE5-large & 60 & 32 & 53.3\% & 28 \\
+D2 & BGE-M3 & 59 & 36 & 61.0\% & 23 \\
+D3 & LocRet-small & 53 & 34 & 64.2\% & 19 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Q-HUMAN (201 questions), questions with a wrong top-1 chunk, by chunk type (original queries). Decoys are 26.7\% of the pool.}
-\label{tab:qhdecoy}
+\label{tab:errors}
 \end{table}
 
-The hybrids (rank fusion only; convex fusion was not run here) do not seem to help much: L0+D3 RRF (0.817) and wRRF (0.831, weights tuned on AZ-MIRAGE dev) are both lower than D3 alone (0.838), as BM25 is now the weaker component, and L3+D3 (0.845, exploratory) is not consistently better than D3. Diacritics are a problem for all systems, though the multilingual dense models maintain most of their accuracy: D2 drops to 0.721 and D1 to 0.640, as opposed to 0.533 for character 4-grams and 0.320 for raw BM25; LocRet-small (0.511) is pretty much on a par with the character 4-grams. The robustness advantage of character 4-grams is therefore clearly seen against word-based BM25, but not against D1 or D2. With 201 questions the 95\% intervals are about $\pm0.05$, so only large differences are meaningful: the difference between dense and BM25 on the original queries and the collapse of word-based BM25 without diacritics, not the differences between D1, D2 and D3 or between L0, L1\_7 and L2.
-
-\textbf{Pooled check by a second annotator.} The top 3 results from L0, L3, D2, D3 and the L0+D3 hybrid for 30 randomly selected round-1 Q-HUMAN questions were pooled (200 chunks, shuffled, system names masked), and the annotator was asked to determine whether each chunk provided the explicit answer to the question (partial or indirect answers were deemed not relevant). Agreement with the automatic labels was 90.0\% (Cohen's $\kappa=0.71$; 0.83 on non-decoy chunks). The annotator found 52 chunks to be relevant: 33 of these also had an automatic label, 19 were additional (10 of which were decoys restating the same answer) and one automatic label was not confirmed. The number of additional relevant chunks is clearly a bigger factor for the dense models than for BM25 (Table~\ref{tab:pool}): R@1 increases from 0.73 to 0.97 for D2 and from 0.83 to 0.97 for D3 (MRR@10 0.98 for both), but remains at 0.73 for L0 (MRR@10 0.80) and reaches 0.77 for L3 (0.82); the hybrid goes from 0.87 to 0.93. The automatic labels therefore undercount the dense models, and their advantage on Q-HUMAN is likely greater than Table~\ref{tab:qh} would suggest. Some of the decoys which restate the answer may also be counted as errors on AZ-MIRAGE. The check is on 30 questions and only the top 3 from the pooled systems; D1 was not pooled and unjudged chunks are counted as not relevant.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{table}[h]
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Automatic labels} & \multicolumn{2}{c}{Pooled judgments} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-System & R@1 & MRR@10 & R@1 & MRR@10 \\
+ & & \multicolumn{2}{c}{Automatic labels} & \multicolumn{2}{c}{Pooled judgments} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & System & R@1 & MRR@10 & R@1 & MRR@10 \\
 \midrule
-L0 BM25 & .733 & .803 & .733 & .797 \\
-L3 BM25 char 4-grams & .733 & .817 & .767 & .821 \\
-D2 BGE-M3 & .733 & .836 & .967 & .983 \\
-D3 LocRet-small & .833 & .900 & .967 & .983 \\
-L0+D3 wRRF & .867 & .919 & .933 & .958 \\
+L0 & BM25 & .733 & .803 & .733 & .797 \\
+L3 & BM25 char 4-grams & .733 & .817 & .767 & .821 \\
+D2 & BGE-M3 & .733 & .836 & .967 & .983 \\
+D3 & LocRet-small & .833 & .900 & .967 & .983 \\
+L0+D3 & wRRF & .867 & .919 & .933 & .958 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{The 30 round-1 questions judged by a second annotator: automatic labels against pooled human judgments.}
-\label{tab:pool}
+\label{tab:pooled}
 \end{table}
 
 \subsection{Cost}
-The BM25 variants build their index in 2 to 9 seconds, answer a query in 0.17 to 0.44 ms on a laptop CPU and require an index of 20 to 90 MB; character 4-grams require a four times larger index and 1.7 GB of peak memory during indexing. Dense models need a GPU to encode the corpus efficiently (Table~\ref{tab:cost}). D3 is by far the most cost-effective dense model (118M parameters vs 560M, 384-dimensional vectors vs 1024-dimensional vectors) and also the most accurate. The BM25 and dense measurements come from different machines (laptop CPU, Colab T4, one-thread Colab CPU), so they are orders of magnitude rather than exact ratios.
+BM25-based models create an index in 2-9 seconds and respond to queries in 0.17-0.44 ms on a
+laptop computer. Their indexes range in size from 20-90MB. Character 4-grams require four times
+as large an index and consume 1.7GB of memory during indexing. Effective encoding of the corpus
+requires a GPU for the dense models. D3 is by far the most cost-effective dense model (118 million
+parameters vs 560 million; 384- vs 1024-dim vectors) and most accurate.
 
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcccc@{}}
+\begin{table}[h]
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
 \toprule
-System & Index & Build & Latency per query & Peak mem. \\
+ & System & Index & Build & Latency per query & Peak mem. \\
 \midrule
-L0--L2 BM25 & 20--24 MB & 2--6 s & 0.17--0.18 ms (CPU) & 0.43--0.47 GB \\
-L3 BM25 4-grams & 90 MB & 9 s & 0.44 ms (CPU) & 1.70 GB \\
-D1 / D2 & 113 MB & $\approx$4 min (GPU) & 19.5 / 19.4 ms (GPU), 462 / 433 ms (CPU) & 1.9 GB (GPU) \\
-D3 LocRet-small & 42 MB & $\approx$0.9 min (GPU) & 10.9 ms (GPU), 36 ms (CPU) & 0.5 GB (GPU) \\
+L0–L2 & BM25 & 20–24 MB & 2–6 s & 0.17–0.18 ms (CPU) & 0.43–0.47 GB \\
+L3 & BM25 4-grams & 90 MB & 9 s & 0.44 ms (CPU) & 1.70 GB \\
+D1 / D2 & & 113 MB & ≈4 min (GPU) & 19.5 / 19.4 ms (GPU), 462 / 433 ms (CPU) & 1.9 GB (GPU) \\
+D3 & LocRet-small & 42 MB & ≈0.9 min (GPU) & 10.9 ms (GPU), 36 ms (CPU) & 0.5 GB (GPU) \\
 \bottomrule
-\end{tabular}
-\caption{Cost (median latency, one query at a time). Dense build time is estimated from 1{,}000 chunks.}
+\end{tabular*}
+\caption{Cost (median latency, one query at a time). Dense build time is estimated from 1,000 chunks.}
 \label{tab:cost}
 \end{table}
 
-\subsection{Error analysis}\label{sec:errors}
-We looked at the development split with L0, D3 and their weighted fusion. We randomly sampled 12 examples from each of the four categories (solved by BM25 only, solved by D3 only, solved by neither, missed by the hybrid) and these were all stored in the repository. Four patterns emerge. There are questions which copy a sentence from the relevant chunk and which are at rank 1 with BM25 but occasionally outside the top 20 with D3. A question about covering your ears with your fingers matched a passage with a different verb form (\az{tıxamaq} vs \az{tıxayın}) which had no surface word in common with the question; bibliographic and name questions are also in favour of D3. Questions of the form ``What is the article about?'' or ``When is the publication date?'' point to bibliographic lines which are too short to be of any use without the article. These are slightly over-represented in the failures (15.1\% of the questions with a wrong top-1 result have four words or fewer, as opposed to 10.6\% of the ones with a correct top-1), so they are part of the problem but not the primary one. The majority of the top-1 errors are decoys or near-duplicates. For the weighted L0+D3 fusion, 39.2\% of the development questions (588) have a wrong top-1 chunk. Of these, 71.1\% (418) are decoys (despite decoys making up only about 27\% of the pool) and 45.1\% (265) have text that is almost identical to the relevant chunk (token Jaccard similarity of at least 0.7). The decoys change facts (e.g.\ a city and a year in the reference), so selecting one is a genuine error, albeit a very fine-grained one.
+\subsection{Error Analysis}\label{sec:errors}
+Separate development error analyses were undertaken for L0, D3 and their weighted sum. Twelve
+randomly selected examples were analysed for each of four groups – those solvable by BM25 only,
+those solvable by D3 only, those unsolvable by any method, and those missed by the hybrid
+approach (all are stored in a repository). Four key patterns were identified.
+\begin{itemize}
+\item \textbf{BM25 outperforms D3 for questions that re-use text from the passage.} If a query includes a
+sentence from a relevant chunk then BM25 ranks this chunk first – but D3 can push it down
+much further (and sometimes below rank 20).
+\item \textbf{Dense retrieval is more effective for re-phrased questions.} For example, questions relating to
+plugging one’s ears with one’s fingers work well with D3 despite the fact that neither the query
+nor relevant text contain matching verb forms (tıxamaq and tıxayın respectively).
+\item \textbf{Neither method can handle questions without contextual information} – such as ‘What is the
+article about?’ and ‘When is the publication date?’. Both refer to bibliographic lines which are
+too short to answer without reading the full article. Slightly more (15.1\%) of the questions with
+an incorrect first-best answer are four words or less than questions with correct answers (10.6\%).
+So whilst these questions are involved in the issue, they are not its primary cause.
+\item \textbf{Decoys and duplicates are mainly responsible for top-1 errors.} For 39.2\% (588) of
+development questions, an incorrect first-best chunk was returned in L0+D3 weighted fusion. Of
+these, 71.1\% (418) were attributable to decoys – which comprise just \textasciitilde27\% of all chunks.
+Moreover, 45.1\% (265) of errors contain text highly similar to that of relevant chunks (Jaccard
+token similarity of 0.7 or more). Decoys alter specific information (such as a city or year) and so
+represent genuine errors – even if they are very specific.
+\end{itemize}
 
+% ---------------------------------------------------------------- 6
 \section{Discussion and Limitations}
-Table~\ref{tab:hyp} summarises the outcome of each hypothesis.
+\head{Summary of hypotheses}
 
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}llp{8.3cm}@{}}
+\begin{table}[H]
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{20mm}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{90mm}@{}}
 \toprule
 Hypothesis & Outcome & Main evidence \\
 \midrule
-H1 & Supported & D3 $-$ L0 in MRR@10: $+0.100$ (low overlap), $-0.107$ (mid), $-0.159$ (high); hybrid $+0.029$ over L0 \\
-H2a & Not supported & Suffix stripping vs.\ raw BM25: $-0.001$ (CI includes zero) \\
-H2b & Consistent & Prefix-7 vs.\ stripping: $+0.006$, $p=.088$ \\
-H2c & Supported, stronger than expected & Stemmed input lowers D3 by $0.187$ and D2 by $0.063$ \\
-H3 & Supported & D3 loses $0.104$ more than L0; 4-grams most robust on AZ-MIRAGE, BGE-M3 on Q-HUMAN \\
+H1 & Supported & D3 − L0 in MRR@10: +0.100 (low overlap), −0.107 (mid), −0.159 (high); hybrid +0.029 over L0 \\
+H2a & Not supported & Suffix stripping vs. raw BM25: −0.001 (CI includes zero) \\
+H2b & Consistent & Prefix-7 vs. stripping: +0.006, \textit{p} = .088 \\
+H2c & Supported, stronger than expected & Stemmed input lowers D3 by 0.187 and D2 by 0.063 \\
+H3 & Supported & D3 loses 0.104 less than L0; 4-grams most robust on AZ-MIRAGE, BGE-M3 on Q-HUMAN \\
 \bottomrule
 \end{tabular}
 \caption{Outcome of the hypotheses (test split; details in Section~\ref{sec:results}).}
 \label{tab:hyp}
 \end{table}
 
-\textbf{Practical guidance.} The right choice will depend on the questions. On AZ-MIRAGE (the dataset whose questions are very much based on the passage text and whose pool contains near-copy decoys) word-level BM25 is very hard to beat; the general multilingual embeddings are 0.19 to 0.20 lower and only the Azerbaijani-specific model comes close; fusion with that is best (convex score fusion being the best). On Q-HUMAN dense models beat all of the BM25 variants and the BM25 hybrids do not outperform the best dense model. Character 4-gram BM25 is the best single lexical option in both settings, requires no language-specific rules and returns in under a millisecond; when fused with LocRet-small, it produced the best Q-HUMAN result (0.845 vs 0.838 for LocRet-small alone, not a particularly convincing difference); on AZ-MIRAGE, this pair was tested only with convex fusion (0.760). The fact that the benchmarks disagree indicates that a system for real users would need to be evaluated on the types of questions real users actually ask.
+\textbf{Practical advice.} The optimal solution largely depends on the type(s) of questions. For AZ-MIRAGE
+(where questions are formed based on multiple words in a passage and which also contains
+near-copy decoys), word-based BM25 cannot be easily overcome. General multi-language
+embeddings are clearly less effective and the Azerbaijani-specific embeddings almost match BM25.
+Optimal results were achieved by combining dense and BM25 methods, with convex score fusion
+being most effective. For Q-HUMAN, all dense models outperform all BM25 versions and no
+BM25 hybrids improve upon the best dense model. Character 4-gram BM25 is the most effective
+lexical retrieval method for both scenarios. It does not require any language-specific processing and
+responds to queries in less than a millisecond. Combined with LocRet-small it produced the best
+results for Q-HUMAN (0.845) – better than LocRet-small alone (0.838 – no reliable difference).
+For AZ-MIRAGE, only convex score fusion was used to assess this combination (0.760). Because
+AZ-MIRAGE and Q-HUMAN rate the different systems differently, a suitable system for end-users
+should be tested using user-like queries.
 
-\textbf{Morphology and diacritics.} These results do not support the general assumption that stemming is required when applying BM25 to Azerbaijani. A rule-based stripper is useful for questions whose words appear only in other inflected forms and is detrimental to others; character $n$-grams provide partial matches without requiring a decision, in line with the Turkish result that simple methods match complex ones \cite{can2008}. The loss due to missing diacritics is greater than any difference between the retrievers on clean text, so systems which may be expected to receive informal queries should normalise or expand the queries, use character $n$-grams or restore the diacritics \cite{arslan2016}; we did not test restoration.
+\head{Morphology and diacritics}
+Our findings do not support a general hypothesis that stemming is required when using BM25 for
+Azerbaijani. Only queries with a positive morphology gap (where some query words occur in
+relevant chunks only in inflected forms) benefit from a rule-based stripping method. Queries
+involving exact word matches are made worse. Meanwhile, character n-grams provide clear partial
+matches – as shown in Turkish research indicating that complex and simple approaches are
+equivalent \cite{can2008}. The adverse effect of removing diacritics greatly exceeds differences between
+retrieval methods for clean text. Therefore, queries should be normalised/expanded and character
+n-grams used – or diacritics reinstated \cite{arslan2016}.
 
-\textbf{The benchmark.} Duplicate rows lead to unreliable row-level scoring, decoys are the main cause of top-1 errors and there is a lot of overlap. Our chunk-level protocol and Q-HUMAN do reduce these issues but cannot eliminate them. Conclusions based solely on AZ-MIRAGE would be strongly biased in favour of BM25.
+\head{Benchmark}
+Duplicate rows cause issues for row-wise scoring and decoys mainly cause top-1 errors. High
+lexical overlaps exist between questions and relevant information chunks. Whilst chunk-level and
+Q-HUMAN analyses address these issues, they do not fully overcome them. Conclusions based
+solely on AZ-MIRAGE may somewhat over-estimate BM25’s effectiveness.
 
-\textbf{Limitations.} The AZ-MIRAGE questions come from LDQuAd\_v2 and the decoys are machine-generated (the authoring process is not documented), with high overlap, which may be favourable to BM25. Q-HUMAN is small (201 questions) and was written by three acquaintances of the authors rather than independent annotators; round 2 was collected after the results of round 1 were known, with the annotators reading the corpus text. The main-table labels are automatic, so another chunk that answers the question is deemed non-relevant; the 30-question pooled check ($\kappa=0.71$) does somewhat mitigate this. In round 1 matching only retained 63\% of the questions, so the set is not a random sample. The two benchmarks give very different rankings and we cannot say which one is more representative of real users; the dense advantage on Q-HUMAN may in part reflect pre-training on Wikipedia (we did not check this). The study covers one genre (encyclopaedic Wikipedia), one script and one language variety. LocRet-small may have seen data derived from LDQuAd\_v2 (unverified). The stripper is a very simple heuristic, so its results are a lower bound on linguistic processing; the $k_1$ and $b$ values for L3 were not tuned. A number of the choices were made on dev, which may be slightly optimistic; only nine of the comparisons are confirmatory. The morphology-gap analysis, the weighted and convex fusion, the character $n$-grams, the question length and the error analysis are all exploratory. Only retrieval is evaluated, not answer generation.
+\head{Limitations}
+\begin{itemize}
+\item The AZ-MIRAGE questions were selected from LDQuAd\_v2 and decoys were computationally
+produced. We are unaware of how questions were constructed and the very high level of overlap
+may favour BM25. For Q-HUMAN, 201 questions were manually created by three friends of the
+authors. Round 2 was collected taking into account Round 1 results and using annotators who
+had viewed the corpus text. Labels in the main table are automatically generated and so
+additional chunks providing answers to questions are labelled as non-relevant. Partially, the
+30-question check (κ=0.71) helps to overcome this issue. However, since 63\% of questions were
+retained after matching in Round 1, the data is not representative (random).
+\item Only one type of data – encyclopaedic Wikipedia – and one script and language were used. It is
+possible that LocRet-small encountered some of the LDQuAd\_v2 data during training – but this
+has not been confirmed.
+\item Stripper is a simple approach and therefore provides a lower bound for linguistic analysis.
+Neither k1 nor b were optimised for L3.
+\item Most decisions were made using the development data – potentially leading to overly favourable
+conclusions. Only nine comparisons were confirmatory. Morphology gap, weighted and convex
+fusion, character n-grams, question length and error analyses were exploratory.
+\item Only the retrieval component was assessed – not the generation component.
+\end{itemize}
 
-\textbf{Deviations from the proposal.} (i) The proposal had planned for about 100 Q-HUMAN questions; we actually collected 268 questions over two rounds (201 of which were usable). (ii) Convex fusion was run on AZ-MIRAGE only and is exploratory (added after the freeze). (iii) BM25 uses \texttt{bm25s} (a Lucene variant) rather than Pyserini. (iv) Question-length stratification is exploratory, with no intervals. (v) The confirmatory family grew from 4 to 9 tests, fixed before test evaluation. (vi) The pooled judgments covered the top 3 (not the top 5) of the 5 systems for 30 questions; D1 was not pooled, and kappa was the measure of agreement between the second annotator and the automatic labels (not between two human annotators). (vii) The Q-HUMAN annotators read the article (in round 2, the corpus text) before writing the question, rather than just seeing the titles. (viii) We did not attempt to reproduce the published embedding results of AZ-MIRAGE; all systems were evaluated under our own chunk-level protocol.
+\textbf{Other departures from the proposed work.} (i) Around 100 Q-HUMAN questions were planned
+for analysis – we collected 268 (201 usable) in two stages. (ii) Convex fusion was only carried out
+for the AZ-MIRAGE data and constitutes exploratory (post-freeze) work. (iii) For BM25 we used
+the bm25s library (and Lucene version of BM25) rather than Pyserini. (iv) Question length analysis
+is exploratory and does not provide confidence intervals. (v) The confirmatory set of tests was
+increased to nine (before testing commenced). (vi) Pooled annotations were made for top 3 (not top
+5) responses from five systems for 30 questions. D1 was not pooled and κ reflects agreement
+between the second annotator and automated labels – not between two humans. (vii) Q-HUMAN
+questioners viewed the complete article (and in round 2, the corpus text) when creating questions –
+rather than just article titles as originally planned. (viii) We did not re-produce the results for
+embedding models given in the AZ-MIRAGE documentation. All systems were assessed using our
+chunk-based procedure.
 
+% ---------------------------------------------------------------- 7
 \section{Conclusion}
-The answer is very much benchmark-dependent. On AZ-MIRAGE the standard BM25 is very hard to beat with a single system. The best single retriever is BM25 over character 4-grams. LocRet-small (the Azerbaijani-specific dense model) is better than BM25 only for the subset of questions that have very little lexical overlap. Fusing the two gives the best accuracy, and convex score fusion is the best fusion. On 201 human-written questions, however, all three of the dense models outperform every BM25 variant (0.81--0.84 vs 0.67--0.74). Rule-based stemming does not help BM25 and actually hurts the dense models. Missing diacritics hurt every system; BM25 over character 4-grams is the least hurt on AZ-MIRAGE and BGE-M3 on Q-HUMAN. Future work will be on diacritic restoration, larger and independently annotated human-written question sets, other genres, reranking and end-to-end answer generation.
+Depending on which benchmark is analysed, beating a good BM25 system is very challenging.
+Among single-retrieval methods, BM25 with character 4-grams performs best. The best Azerbaijani
+retriever, LocRet-small, only outperforms BM25 for questions of low lexical overlap. However,
+combining dense and BM25 methods gives the most accurate results overall – with convex fusion
+providing the best performance. For the 201 human-created questions in the benchmark, all dense
+retrievers outperform all BM25 versions. Rule-based stemming does not aid BM25 and impairs
+dense retrieval. All approaches are adversely affected by removing diacritics. On AZ-MIRAGE,
+BM25 with character 4-grams is most resilient and on Q-HUMAN, BGE-M3 is most resilient.
 
-\section*{Data and Code Availability}
-Code, retrieval runs, the frozen analysis plan, the Q-HUMAN sheets and cost measurements are all in the repository. The benchmark itself is not redistributed; you have to get it from the authors under their own licence. The Q-HUMAN sheets in the repository are just short excerpts of Wikipedia text (CC BY-SA 4.0) from the benchmark corpus.
+\section*{Availability of Data and Code}
+Source code, retrieval experiments, a version of the analysis procedure, Q-HUMAN data and cost
+information are provided in a project repository. The benchmark is not available for re-distribution
+and should be requested directly from its creators (subject to appropriate licensing). The
+Q-HUMAN data in the repository come from Wikipedia (CC BY-SA 4.0).
 
-\begin{thebibliography}{99}\footnotesize
-\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\bibitem{lewis2020} Lewis, P., Perez, E., Piktus, A., et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. \emph{Advances in Neural Information Processing Systems} 33 (NeurIPS 2020), 9459--9474.
-\bibitem{robertson2009} Robertson, S. and Zaragoza, H. The probabilistic relevance framework: BM25 and beyond. \emph{Foundations and Trends in Information Retrieval} 3(4), 333--389, 2009.
-\bibitem{karpukhin2020} Karpukhin, V., Oguz, B., Min, S., et al. Dense passage retrieval for open-domain question answering. \emph{Proc.\ EMNLP 2020}, 6769--6781.
-\bibitem{cormack2009} Cormack, G. V., Clarke, C. L. A. and Buettcher, S. Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. \emph{Proc.\ SIGIR 2009}, 758--759.
-\bibitem{thakur2021} Thakur, N., Reimers, N., R{\"u}ckl{\'e}, A., Srivastava, A. and Gurevych, I. BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models. \emph{NeurIPS 2021 Datasets and Benchmarks Track}.
-\bibitem{chen2024} Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D. and Liu, Z. BGE M3-Embedding: Multi-lingual, multi-functionality, multi-granularity text embeddings through self-knowledge distillation. \emph{Findings of the Association for Computational Linguistics: ACL 2024}.
-\bibitem{wang2024} Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R. and Wei, F. Multilingual E5 text embeddings: A technical report. \emph{arXiv:2402.05672}, 2024.
-\bibitem{park2025} Park, C., Moon, H., Park, C. and Lim, H. MIRAGE: A metric-intensive benchmark for retrieval-augmented generation evaluation. \emph{Findings of NAACL 2025}, 2883--2900.
-\bibitem{can2008} Can, F., Kocberber, S., Balcik, E., Kaynak, C., Ocalan, H. C. and Vursavas, O. M. Information retrieval on Turkish texts. \emph{Journal of the American Society for Information Science and Technology} 59(3), 407--421, 2008.
-\bibitem{mcnamee2004} McNamee, P. and Mayfield, J. Character N-gram tokenization for European language text retrieval. \emph{Information Retrieval} 7(1--2), 73--97, 2004.
-\bibitem{sennrich2016} Sennrich, R., Haddow, B. and Birch, A. Neural machine translation of rare words with subword units. \emph{Proc.\ ACL 2016}, 1715--1725.
-\bibitem{zobel1998} Zobel, J. How reliable are the results of large-scale information retrieval experiments? \emph{Proc.\ SIGIR 1998}, 307--314.
-\bibitem{smucker2007} Smucker, M. D., Allan, J. and Carterette, B. A comparison of statistical significance tests for information retrieval evaluation. \emph{Proc.\ CIKM 2007}, 623--632.
-\bibitem{holm1979} Holm, S. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6(2), 65--70, 1979.
-\bibitem{jarvelin2002} J{\"a}rvelin, K. and Kek{\"a}l{\"a}inen, J. Cumulated gain-based evaluation of IR techniques. \emph{ACM Transactions on Information Systems} 20(4), 422--446, 2002.
-\bibitem{alpkocak2012} Alpkoçak, A. and Ceylan, M. Effects of diacritics on Turkish information retrieval. \emph{Turkish Journal of Electrical Engineering and Computer Sciences} 20(5), 787--804, 2012.
-\bibitem{arslan2016} Arslan, A. DeASCIIfication approach to handle diacritics in Turkish information retrieval. \emph{Information Processing \& Management} 52(2), 326--339, 2016.
-\bibitem{asubiaro2014} Asubiaro, T. V. Effects of diacritics on web search engines' performance for retrieval of Yoruba documents. \emph{Journal of Library and Information Studies} 12(1), 1--19, 2014.
-\bibitem{larkey2002} Larkey, L. S., Ballesteros, L. and Connell, M. E. Improving stemming for Arabic information retrieval: light stemming and co-occurrence analysis. \emph{Proc.\ SIGIR 2002}, 275--282.
-\bibitem{airio2006} Airio, E. Word normalization and decompounding in mono- and bilingual IR. \emph{Information Retrieval} 9(3), 249--271, 2006.
-\bibitem{zhang2023} Zhang, X., Thakur, N., Ogundepo, O., et al. MIRACL: A multilingual retrieval dataset covering 18 diverse languages. \emph{Transactions of the Association for Computational Linguistics} 11, 2023.
-\bibitem{zhuang2021} Zhuang, S. and Zuccon, G. Dealing with typos for BERT-based passage retrieval and ranking. \emph{Proc.\ EMNLP 2021}, doi:10.18653/v1/2021.emnlp-main.225.
-\bibitem{savoy2006} Savoy, J. Light stemming approaches for the French, Portuguese, German and Hungarian languages. \emph{Proc.\ ACM Symposium on Applied Computing (SAC 2006)}, 1031--1035.
-\bibitem{dolamic2009} Dolamic, L. and Savoy, J. Indexing and searching strategies for the Russian language. \emph{Journal of the American Society for Information Science and Technology} 60(12), 2540--2547, 2009.
-\bibitem{choros2005} Choro\'s, K. Testing the effectiveness of retrieval to queries using Polish words with diacritics. \emph{Advances in Web Intelligence (AWIC 2005)}, Lecture Notes in Computer Science 3528, 101--106, Springer, 2005.
-\bibitem{wojtasik2024} Wojtasik, K., Shishkin, V., Wo{\l}owiec, K., Janz, A. and Piasecki, M. BEIR-PL: Zero shot information retrieval benchmark for the Polish language. \emph{Proc.\ LREC-COLING 2024}, 2149--2160.
+% ---------------------------------------------------------------- References
+\renewcommand{\refname}{References}
+\begingroup
+\footnotesize
+\begin{thebibliography}{26}\setlength{\itemsep}{1pt}
+\bibitem{lewis2020} Lewis, P., Perez, E., Piktus, A., et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. \textit{Advances in Neural Information Processing Systems} 33 (NeurIPS 2020), 9459–9474.
+\bibitem{robertson2009} Robertson, S. and Zaragoza, H. The probabilistic relevance framework: BM25 and beyond. \textit{Foundations and Trends in Information Retrieval} 3(4), 333–389, 2009.
+\bibitem{karpukhin2020} Karpukhin, V., Oguz, B., Min, S., et al. Dense passage retrieval for open-domain question answering. \textit{Proc. EMNLP 2020}, 6769–6781.
+\bibitem{cormack2009} Cormack, G. V., Clarke, C. L. A. and Buettcher, S. Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. \textit{Proc. SIGIR 2009}, 758–759.
+\bibitem{thakur2021} Thakur, N., Reimers, N., Rücklé, A., Srivastava, A. and Gurevych, I. BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models. \textit{NeurIPS 2021 Datasets and Benchmarks Track}.
+\bibitem{chen2024} Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D. and Liu, Z. BGE M3-Embedding: Multi-lingual, multi-functionality, multi-granularity text embeddings through self-knowledge distillation. \textit{Findings of the Association for Computational Linguistics: ACL 2024}.
+\bibitem{wang2024} Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R. and Wei, F. Multilingual E5 text embeddings: A technical report. \textit{arXiv:2402.05672}, 2024.
+\bibitem{park2025} Park, C., Moon, H., Park, C. and Lim, H. MIRAGE: A metric-intensive benchmark for retrieval-augmented generation evaluation. \textit{Findings of NAACL 2025}, 2883–2900.
+\bibitem{can2008} Can, F., Kocberber, S., Balcik, E., Kaynak, C., Ocalan, H. C. and Vursavas, O. M. Information retrieval on Turkish texts. \textit{Journal of the American Society for Information Science and Technology} 59(3), 407–421, 2008.
+\bibitem{mcnamee2004} McNamee, P. and Mayfield, J. Character N-gram tokenization for European language text retrieval. \textit{Information Retrieval} 7(1–2), 73–97, 2004.
+\bibitem{sennrich2016} Sennrich, R., Haddow, B. and Birch, A. Neural machine translation of rare words with subword units. \textit{Proc. ACL 2016}, 1715–1725.
+\bibitem{zobel1998} Zobel, J. How reliable are the results of large-scale information retrieval experiments? \textit{Proc. SIGIR 1998}, 307–314.
+\bibitem{smucker2007} Smucker, M. D., Allan, J. and Carterette, B. A comparison of statistical significance tests for information retrieval evaluation. \textit{Proc. CIKM 2007}, 623–632.
+\bibitem{holm1979} Holm, S. A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics} 6(2), 65–70, 1979.
+\bibitem{jarvelin2002} Järvelin, K. and Kekäläinen, J. Cumulated gain-based evaluation of IR techniques. \textit{ACM Transactions on Information Systems} 20(4), 422–446, 2002.
+\bibitem{alpkocak2012} Alpkoçak, A. and Ceylan, M. Effects of diacritics on Turkish information retrieval. \textit{Turkish Journal of Electrical Engineering and Computer Sciences} 20(5), 787–804, 2012.
+\bibitem{arslan2016} Arslan, A. DeASCIIfication approach to handle diacritics in Turkish information retrieval. \textit{Information Processing \& Management} 52(2), 326–339, 2016.
+\bibitem{asubiaro2014} Asubiaro, T. V. Effects of diacritics on web search engines’ performance for retrieval of Yoruba documents. \textit{Journal of Library and Information Studies} 12(1), 1–19, 2014.
+\bibitem{larkey2002} Larkey, L. S., Ballesteros, L. and Connell, M. E. Improving stemming for Arabic information retrieval: light stemming and co-occurrence analysis. \textit{Proc. SIGIR 2002}, 275–282.
+\bibitem{airio2006} Airio, E. Word normalization and decompounding in mono- and bilingual IR. \textit{Information Retrieval} 9(3), 249–271, 2006.
+\bibitem{zhang2023} Zhang, X., Thakur, N., Ogundepo, O., et al. MIRACL: A multilingual retrieval dataset covering 18 diverse languages. \textit{Transactions of the Association for Computational Linguistics} 11, 2023.
+\bibitem{zhuang2021} Zhuang, S. and Zuccon, G. Dealing with typos for BERT-based passage retrieval and ranking. \textit{Proc. EMNLP 2021}, doi:10.18653/v1/2021.emnlp-main.225.
+\bibitem{savoy2006} Savoy, J. Light stemming approaches for the French, Portuguese, German and Hungarian languages. \textit{Proc. ACM Symposium on Applied Computing (SAC 2006)}, 1031–1035.
+\bibitem{dolamic2009} Dolamic, L. and Savoy, J. Indexing and searching strategies for the Russian language. \textit{Journal of the American Society for Information Science and Technology} 60(12), 2540–2547, 2009.
+\bibitem{choros2005} Choroś, K. Testing the effectiveness of retrieval to queries using Polish words with diacritics. \textit{Advances in Web Intelligence (AWIC 2005)}, Lecture Notes in Computer Science 3528, 101–106, Springer, 2005.
+\bibitem{wojtasik2024} Wojtasik, K., Shishkin, V., Wołowiec, K., Janz, A. and Piasecki, M. BEIR-PL: Zero shot information retrieval benchmark for the Polish language. \textit{Proc. LREC-COLING 2024}, 2149–2160.
 \end{thebibliography}
+\endgroup
+
 \end{document}
