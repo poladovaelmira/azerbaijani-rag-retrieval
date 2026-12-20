@@ -1,0 +1,7 @@
+venv/
+data/
+*.zip
+.git/
+__pycache__/
+paper/
+results/scores/

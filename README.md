@@ -170,7 +170,7 @@ example cases, row-level scoring): `inspect_dups.py`, `inspect_decoys.py`,
 `check_threshold.py`, `check_az_mirage.py`, `gap_analysis.py`, `complementarity.py`,
 `diff_cases.py`, `run_bm25_rowlevel.py`. See the docstring at the top of each file.
 
-Unit tests: `python -m pytest tests/` (if `pytest` is installed).
+Unit tests: `python tests/test_metrics.py && python tests/test_normalize.py` (plain assert scripts; run from the repository root).
 
 ## Additional analyses and results
 
@@ -202,3 +202,12 @@ Not decided yet. The benchmark data is under its upstream licenses (see above).
 ## Licence and attribution
 The repository holds short excerpts of Wikipedia text (CC BY-SA 4.0) taken from the AZ-MIRAGE corpus
 (`qhuman/pool_sheet_labeled.csv` and the git history). The benchmark itself is not redistributed.
+
+## Docker (CPU part)
+
+```bash
+docker build -t az-retrieval .
+docker run --rm az-retrieval          # runs the unit tests
+```
+
+The image contains the code and the saved runs (`results/`). The dense models were run on a GPU (Colab) and are not re-run in Docker; the benchmark data are not included (licence CC BY-NC), so mount them with `-v "$PWD/data:/app/data"` for the scripts that need them.

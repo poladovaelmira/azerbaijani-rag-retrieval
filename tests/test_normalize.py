@@ -7,6 +7,6 @@ assert az_lower("İstanbul") == "istanbul"
 assert az_lower("ŞƏKİ") == "şəki"
 assert az_lower("ƏLİ") == "əli"
 assert tokenize("Məktəblərdə, məktəbdən!") == ["məktəblərdə", "məktəbdən"]
-assert len("İ".lower()) == 2          # Python-un standart səhvi
-assert len(az_lower("İ")) == 1        # bizim düzəldilmiş versiya
-print("Bütün testlər keçdi")
+assert len("İ".lower()) == 2          # Python's default lower-casing bug
+assert len(az_lower("İ")) == 1        # our fixed version
+print("All normalisation tests passed")

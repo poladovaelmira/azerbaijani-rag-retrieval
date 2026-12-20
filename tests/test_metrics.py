@@ -14,4 +14,4 @@ run = {"q1": ["c2", "c9"], "q2": ["c8", "c3"]}
 qrels = {"q1": ["c2"], "q2": ["c3"]}
 s = summarize(evaluate_run(run, qrels))
 assert s["Recall@1"] == 0.5 and s["MRR@10"] == 0.75
-print("Metrik testləri keçdi")
+print("Metric tests passed")
